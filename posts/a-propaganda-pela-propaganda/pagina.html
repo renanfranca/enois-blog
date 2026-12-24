@@ -1,0 +1,756 @@
+<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; media-src https: data:; font-src data:; style-src 'unsafe-inline'; frame-src https://w.soundcloud.com; object-src 'none'; connect-src 'none'; worker-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>*{box-sizing:border-box}
+html,body{margin:0;}
+body{background:transparent;color:light-dark(#1a1a1a,#e8e6ff);color-scheme:light dark;padding:0;overflow-wrap:break-word;
+font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6{line-height:1.25;margin:.6em 0 .4em}
+p{margin:.5em 0}
+img,video,svg,canvas{max-width:100%;height:auto}
+figure{margin:.8em 0}
+audio{width:100%}
+figcaption{font-size:12px;color:light-dark(#666,#b3b0c9);margin-top:4px}
+a{color:light-dark(#7c3aed,#c4b5fd)}
+ul,ol{padding-left:1.4em}
+table{border-collapse:collapse;max-width:100%;font-size:13px}
+th,td{border:1px solid light-dark(#e3e3e3,#3f3d55);padding:5px 8px;text-align:left}
+pre{overflow-x:auto;background:light-dark(#f5f5f5,#221f33);color:light-dark(#1a1a1a,#e8e6ff);padding:10px;border-radius:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+blockquote{margin:.6em 0;padding-left:12px;border-left:3px solid light-dark(#ddd,#4a4860);color:light-dark(#555,#c8c6dc)}
+/* Onde vai um player embutido: o quadro não roda script, então o vídeo/áudio aparece logo abaixo
+   da página. Aqui fica a marca do lugar dele, para a página não perder a referência visual. */
+[data-enois-embed]{display:block;aspect-ratio:16/9;background:light-dark(#f2f2f5,#221f33);border-radius:10px;
+border:1px dashed light-dark(#cfcfd6,#4a4860);margin:.8em 0}</style></head><body><style>.enpj-page{
+  --bg:#100e0d;--ink:#eee9df;--muted:#bcb4a6;
+  --line:#51463c;--gold:#e6be6b;--paper:#211b15;
+  --acid:#c6d16b;--rust:#e18b68;--blood:#ef8d91;
+  --link:#efd090;--focus:#f6d887;
+  --s1:#211c15;--s2:#242219;--s3:#202419;
+  --s4:#261c17;--s5:#251719;
+  --exit:#b9d8ae;
+  box-sizing:border-box;display:block;isolation:isolate;
+  width:100%;max-width:1100px;min-width:0;margin:0 auto;
+  padding:clamp(12px,3vw,34px);background:var(--bg);
+  color:var(--ink);font:17px/1.75 Georgia,serif;
+  overflow-wrap:anywhere;color-scheme:dark;
+}
+.enpj-page:has(.enpj-theme-toggle[open]){
+  --bg:#e5dfd0;--ink:#251e19;--muted:#5c5145;
+  --line:#9e8f7d;--gold:#765317;--paper:#f6edda;
+  --acid:#46551d;--rust:#943b20;--blood:#952b37;
+  --link:#773b19;--focus:#6b281e;
+  --s1:#f3e8ce;--s2:#e6dfc7;--s3:#d9dfbd;
+  --s4:#ead0bd;--s5:#e9c6c5;
+  --exit:#36552c;color-scheme:light;
+}
+.enpj-page *,.enpj-page *::before,.enpj-page *::after{
+  box-sizing:border-box;
+}
+.enpj-page p{margin:0 0 1.25em}
+.enpj-page p:last-child{margin-bottom:0}
+.enpj-page a{
+  color:var(--link);text-decoration:underline;
+  text-underline-offset:4px;
+}
+.enpj-page a:focus-visible,.enpj-page summary:focus-visible{
+  outline:3px solid var(--focus);outline-offset:4px;
+}
+.enpj-page ::selection{background:#b9be68;color:#171910}
+
+
+.enpj-page .enpj-controls{
+  display:flex;flex-wrap:wrap;justify-content:space-between;
+  align-items:center;gap:10px;margin-bottom:18px;
+}
+.enpj-page .enpj-controls summary{
+  display:flex;align-items:center;gap:9px;min-height:44px;
+  padding:8px 12px;border:1px solid var(--line);
+  color:var(--muted);cursor:pointer;list-style:none;
+  font:700 10px/1.4 "Courier New",monospace;letter-spacing:1px;
+}
+.enpj-page summary::-webkit-details-marker{display:none}
+.enpj-page .enpj-switch{
+  display:inline-block;position:relative;flex:none;
+  width:34px;height:17px;border:1px solid var(--muted);
+  border-radius:20px;
+}
+.enpj-page .enpj-switch::after{
+  content:"";position:absolute;top:3px;left:3px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--gold);transition:transform .3s;
+}
+.enpj-page .enpj-theme-toggle[open] .enpj-switch::after{
+  transform:translateX(17px);
+}
+.enpj-page .enpj-when-light,.enpj-page .enpj-when-paused{display:none}
+.enpj-page:has(.enpj-theme-toggle[open]) .enpj-when-dark,
+.enpj-page:has(.enpj-motion-toggle[open]) .enpj-when-moving{display:none}
+.enpj-page:has(.enpj-theme-toggle[open]) .enpj-when-light,
+.enpj-page:has(.enpj-motion-toggle[open]) .enpj-when-paused{display:inline}
+
+
+.enpj-page .enpj-cover{
+  position:relative;padding:clamp(22px,5vw,56px);
+  border:1px solid var(--gold);background:var(--s1);
+  text-align:center;
+}
+.enpj-page .enpj-overline{
+  color:var(--gold);font:700 11px/1.5 "Courier New",monospace;
+  letter-spacing:3px;text-transform:uppercase;
+}
+.enpj-page h1{
+  margin:20px auto;max-width:800px;color:var(--ink);
+  font:900 clamp(34px,7vw,86px)/.98 Arial Black,Arial,sans-serif;
+  letter-spacing:-.055em;text-transform:uppercase;
+}
+.enpj-page h1 span{display:block;color:var(--gold)}
+.enpj-page .enpj-trophy-art{
+  position:relative;display:grid;place-items:center;
+  height:clamp(150px,30vw,245px);margin:10px auto;
+  overflow:hidden;isolation:isolate;
+}
+.enpj-page .enpj-rays{
+  position:absolute;width:300px;height:300px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,var(--gold) 0deg 2deg,transparent 2deg 18deg);
+  opacity:.17;animation:enpj-rotate 45s linear infinite;
+}
+.enpj-page .enpj-medal{
+  position:relative;display:grid;place-items:center;
+  width:122px;height:122px;border:8px double #785720;
+  border-radius:50%;color:#39270f;
+  background:repeating-linear-gradient(120deg,#a6772b 0px,#edd28a 20px,#b68b40 42px,#f2dca3 65px);
+  animation:enpj-medal 5s ease-in-out infinite;
+}
+.enpj-page .enpj-medal::before{
+  content:"";position:absolute;inset:9px;
+  border:1px dashed #795821;border-radius:50%;
+}
+.enpj-page .enpj-medal span{font:900 65px/1 Georgia,serif}
+.enpj-page .enpj-cover-caption{
+  margin-top:14px;color:var(--muted);
+  font:12px/1.5 "Courier New",monospace;letter-spacing:2px;
+}
+
+
+.enpj-page .enpj-decay{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  height:9px;margin:12px 0 26px;overflow:hidden;
+}
+.enpj-page .enpj-decay span:nth-child(1){background:#d8ae5d}
+.enpj-page .enpj-decay span:nth-child(2){background:#9c9955}
+.enpj-page .enpj-decay span:nth-child(3){background:#778239}
+.enpj-page .enpj-decay span:nth-child(4){background:#815038}
+.enpj-page .enpj-decay span:nth-child(5){background:#69282e}
+.enpj-page .enpj-stage{
+  --stage:var(--s1);--signal:var(--gold);
+  margin:0 0 20px;border:1px solid var(--line);
+  border-top:3px solid var(--signal);background:var(--stage);
+}
+.enpj-page .enpj-stage-2{--stage:var(--s2);--signal:var(--acid)}
+.enpj-page .enpj-stage-3{--stage:var(--s3);--signal:var(--acid)}
+.enpj-page .enpj-stage-4{--stage:var(--s4);--signal:var(--rust)}
+.enpj-page .enpj-stage-5{--stage:var(--s5);--signal:var(--blood)}
+.enpj-page .enpj-stage-header{padding:17px clamp(17px,4vw,42px) 12px}
+.enpj-page .enpj-stage-number{
+  display:block;color:var(--signal);
+  font:700 10px/1.6 "Courier New",monospace;letter-spacing:2px;
+}
+.enpj-page .enpj-stage h2{
+  margin:7px 0 0;color:var(--signal);
+  font:900 clamp(24px,4vw,40px)/1.1 Arial Black,Arial,sans-serif;
+  letter-spacing:-1px;text-transform:uppercase;
+}
+.enpj-page .enpj-prose{
+  max-width:780px;margin:0 auto;
+  padding:18px clamp(17px,4vw,42px) 30px;
+}
+.enpj-page .enpj-opening{
+  font-size:clamp(20px,3vw,25px);font-weight:bold;color:var(--gold);
+}
+.enpj-page .enpj-question{
+  padding:16px 0 16px 16px;border-left:3px solid var(--signal);
+  color:var(--signal);font-size:clamp(20px,3vw,27px);
+  font-weight:bold;line-height:1.4;
+}
+.enpj-page .enpj-money{
+  color:var(--signal);font-weight:bold;text-decoration:underline;
+  text-decoration-thickness:2px;text-underline-offset:4px;
+}
+
+
+.enpj-page .enpj-fracture{
+  position:relative;height:30px;overflow:hidden;
+  border-block:1px solid var(--line);
+  background:repeating-linear-gradient(115deg,transparent 0 25px,var(--line) 26px 27px,transparent 28px 51px);
+}
+.enpj-page .enpj-fracture::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(73deg,transparent 0 47px,var(--signal) 48px 50px,transparent 51px 86px);
+  opacity:.4;animation:enpj-crack 5s ease-in-out infinite;
+}
+
+
+.enpj-page .enpj-machine{
+  position:relative;height:95px;overflow:hidden;
+  display:flex;align-items:center;
+  border-block:1px solid var(--line);background:var(--bg);
+}
+.enpj-page .enpj-belt{
+  display:flex;align-items:center;flex:none;width:max-content;
+  animation:enpj-conveyor 14s linear infinite;
+}
+.enpj-page .enpj-ticket{
+  position:relative;flex:none;width:105px;margin-right:12px;
+  padding:8px;border:1px dashed var(--acid);
+  background:var(--stage);color:var(--acid);text-align:center;
+  font:900 23px/1.15 Arial,sans-serif;
+}
+.enpj-page .enpj-ticket small{
+  display:block;margin-top:5px;
+  font:700 9px/1.3 "Courier New",monospace;letter-spacing:2px;
+}
+
+
+.enpj-page .enpj-residue{
+  position:relative;height:65px;overflow:hidden;isolation:isolate;
+  border-top:1px solid var(--line);
+  background:radial-gradient(ellipse at 17% 0%,#5a6629 0%,transparent 45%),
+  radial-gradient(ellipse at 83% 15%,#625327 0%,transparent 42%),#29271b;
+}
+.enpj-page .enpj-residue::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at center,#949b48 0 2px,#3a4125 3px 5px,transparent 6px);
+  background-size:23px 19px;opacity:.65;
+  animation:enpj-spores 6s ease-in-out infinite;
+}
+.enpj-page .enpj-residue::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,#29271b 0 14px,transparent 15px 29px);
+  clip-path:polygon(0 0,100% 0,100% 30%,94% 80%,88% 24%,80% 52%,72% 16%,63% 87%,55% 43%,47% 67%,38% 24%,30% 98%,21% 50%,12% 70%,6% 35%,0 60%);
+  animation:enpj-drip 7s ease-in-out infinite;
+}
+
+
+.enpj-page .enpj-verdict{
+  margin:25px 0;padding:22px 12px;
+  border-block:4px double var(--signal);color:var(--signal);
+  font:900 clamp(25px,5.5vw,48px)/1.08 Arial Black,Arial,sans-serif;
+  letter-spacing:-1.5px;text-transform:uppercase;text-align:center;
+}
+.enpj-page .enpj-cycle{
+  display:grid;place-items:center;height:175px;
+  position:relative;overflow:hidden;isolation:isolate;
+  background:var(--bg);border-block:1px solid var(--line);
+}
+.enpj-page .enpj-wheel{
+  position:absolute;width:138px;height:138px;
+  border:9px dotted var(--rust);border-radius:50%;
+  animation:enpj-rotate 12s linear infinite;
+}
+.enpj-page .enpj-wheel::before{
+  content:"";position:absolute;inset:9px;
+  border:2px dashed var(--line);border-radius:50%;
+  animation:enpj-reverse 6s linear infinite;
+}
+.enpj-page .enpj-wheel::after{
+  content:"";position:absolute;inset:22px;
+  border:9px double var(--rust);border-radius:50%;opacity:.5;
+}
+.enpj-page .enpj-wheel-center{
+  position:relative;z-index:1;color:var(--rust);
+  font:900 34px/1 Arial,sans-serif;letter-spacing:-3px;
+}
+
+
+.enpj-page .enpj-ledger{
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:6px;height:80px;padding:12px;overflow:hidden;
+  border-block:1px solid var(--line);background:var(--bg);
+}
+.enpj-page .enpj-ledger span{
+  width:8%;max-width:34px;height:100%;background:var(--rust);
+  opacity:.65;transform-origin:bottom;
+  animation:enpj-ledger 3s ease-in-out infinite alternate;
+}
+.enpj-page .enpj-ledger span:nth-child(2n){animation-delay:-1s}
+.enpj-page .enpj-ledger span:nth-child(3n){animation-delay:-2s}
+.enpj-page .enpj-ledger span:nth-child(4n){animation-delay:-.5s}
+
+
+.enpj-page .enpj-corrosion{
+  position:relative;height:75px;overflow:hidden;
+  background:radial-gradient(ellipse at 20% 10%,#643b2e,transparent 55%),
+  radial-gradient(ellipse at 75% 90%,#59232b,transparent 55%),#241919;
+}
+.enpj-page .enpj-corrosion::before{
+  content:"";position:absolute;inset:-12px;
+  background:repeating-conic-gradient(#684438 0deg 25deg,#3d2425 25deg 55deg,#211619 55deg 90deg);
+  background-size:19px 17px;opacity:.5;
+  animation:enpj-corrosion 7s ease-in-out infinite;
+}
+.enpj-page .enpj-corrosion::after{
+  content:"";position:absolute;inset:0;
+  border-top:9px dashed #774044;border-bottom:7px dotted #472921;
+  animation:enpj-crack 4s ease-in-out infinite;
+}
+.enpj-page .enpj-final-verdict{
+  margin:28px 0;padding:23px 0;
+  border-block:1px solid var(--blood);color:var(--blood);
+  font:900 clamp(27px,5vw,45px)/1.16 Arial Black,Arial,sans-serif;
+  letter-spacing:-1px;
+}
+.enpj-page .enpj-disgust{
+  margin:32px 0;padding:24px 0;text-align:center;color:var(--blood);
+  font:900 clamp(33px,6vw,60px)/1.05 Arial Black,Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:-.045em;
+  border-block:5px double var(--blood);
+}
+.enpj-page .enpj-last-line{text-align:center;font-size:21px;font-style:italic}
+
+
+.enpj-page .enpj-references{
+  max-width:850px;margin:34px auto 0;
+  padding:clamp(16px,4vw,30px);
+  background:var(--paper);border:1px solid var(--line);
+}
+.enpj-page .enpj-references h2{
+  margin:0 0 18px;font:900 clamp(23px,4vw,32px)/1.2 Arial,sans-serif;
+}
+.enpj-page .enpj-references ul{
+  list-style:none;padding:0;margin:0;counter-reset:enpj-ref;
+}
+.enpj-page .enpj-references li{
+  counter-increment:enpj-ref;position:relative;
+  padding:15px 0 15px 34px;border-top:1px solid var(--line);font-size:15px;
+}
+.enpj-page .enpj-references li::before{
+  content:counter(enpj-ref,decimal-leading-zero);
+  position:absolute;left:0;top:18px;color:var(--gold);
+  font:700 12px/1 "Courier New",monospace;
+}
+.enpj-page .enpj-references a{
+  display:block;margin-top:7px;
+  font:12px/1.6 "Courier New",monospace;overflow-wrap:anywhere;
+}
+
+
+.enpj-page .enpj-exit{
+  position:relative;isolation:isolate;
+  max-width:850px;margin:42px auto 28px;
+  border:1px solid var(--exit);background:var(--bg);
+}
+.enpj-page .enpj-exit-label{
+  display:block;padding:14px;text-align:center;
+  color:var(--exit);border-bottom:1px dashed var(--line);
+  font:700 10px/1.5 "Courier New",monospace;letter-spacing:3px;
+}
+.enpj-page .enpj-exit-link{
+  display:block;position:relative;
+  padding:clamp(20px,5vw,40px);
+  text-align:center;color:var(--ink);text-decoration:none;
+}
+.enpj-page .enpj-portal{
+  display:grid;place-items:center;position:relative;
+  height:160px;overflow:hidden;isolation:isolate;
+}
+.enpj-page .enpj-broken-wheel{
+  position:absolute;width:140px;height:140px;
+  border:12px dotted var(--blood);border-right-color:transparent;
+  border-radius:50%;opacity:.42;
+  animation:enpj-rotate 20s linear infinite;
+}
+.enpj-page .enpj-door{
+  position:relative;width:78px;height:112px;
+  border:3px solid var(--exit);background:var(--exit);
+  perspective:350px;
+}
+.enpj-page .enpj-door::before{
+  content:"";position:absolute;inset:0;
+  background:var(--paper);border:1px solid var(--exit);
+  transform-origin:left center;
+  animation:enpj-door-open 6s ease-in-out infinite;
+  backface-visibility:visible;
+}
+.enpj-page .enpj-door::after{
+  content:"→";position:absolute;right:4px;top:36%;
+  color:var(--bg);font:900 28px/1 Arial,sans-serif;
+  animation:enpj-arrow 2.5s ease-in-out infinite;
+}
+.enpj-page .enpj-exit-link:hover .enpj-door::before,
+.enpj-page .enpj-exit-link:focus-visible .enpj-door::before{
+  animation:none;transform:rotateY(-75deg);
+}
+.enpj-page .enpj-escape-text{
+  display:block;max-width:580px;margin:15px auto;
+  font:700 clamp(23px,4vw,38px)/1.25 Georgia,serif;
+}
+.enpj-page .enpj-escape-text strong{
+  display:block;color:var(--exit);
+  text-decoration:underline;text-decoration-thickness:2px;
+  text-underline-offset:6px;
+}
+.enpj-page .enpj-exit-action{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:14px;min-height:48px;margin-top:15px;padding:10px 22px;
+  border:1px solid var(--exit);color:var(--exit);
+  font:700 12px/1.5 "Courier New",monospace;
+  letter-spacing:1px;transition:background .3s,color .3s;
+}
+.enpj-page .enpj-exit-action span{
+  display:inline-block;font-size:22px;
+  animation:enpj-arrow 2.5s ease-in-out infinite;
+}
+.enpj-page .enpj-exit-link:hover .enpj-exit-action,
+.enpj-page .enpj-exit-link:focus-visible .enpj-exit-action{
+  color:var(--bg);background:var(--exit);
+}
+.enpj-page .enpj-escape-track{
+  height:8px;overflow:hidden;
+  background:repeating-linear-gradient(110deg,var(--line) 0 10px,var(--bg) 10px 20px);
+}
+.enpj-page .enpj-escape-track::after{
+  content:"";display:block;width:25%;height:100%;
+  background:var(--exit);animation:enpj-escape 5s ease-in-out infinite;
+}
+
+
+.enpj-page .enpj-art{
+  max-width:850px;margin:24px auto 0;padding:20px 0 5px;
+  border-top:1px solid var(--line);color:var(--muted);
+  font:13px/1.6 Arial,sans-serif;
+}
+.enpj-page .enpj-art h2{
+  margin:0 0 10px;color:var(--ink);font:700 16px/1.4 Georgia,serif;
+}
+.enpj-page .enpj-swatches{display:flex;gap:5px;margin:14px 0}
+.enpj-page .enpj-swatches span{
+  display:block;width:29px;height:20px;border:1px solid var(--line);
+}
+.enpj-page .enpj-swatches span:nth-child(1){background:#100e0d}
+.enpj-page .enpj-swatches span:nth-child(2){background:#d8ae5d}
+.enpj-page .enpj-swatches span:nth-child(3){background:#778239}
+.enpj-page .enpj-swatches span:nth-child(4){background:#69282e}
+.enpj-page .enpj-swatches span:nth-child(5){background:#b9d8ae}
+.enpj-page .enpj-art summary{
+  min-height:44px;display:flex;align-items:center;
+  cursor:pointer;color:var(--link);text-decoration:underline;
+}
+.enpj-page .enpj-art ul{padding-left:20px}
+
+
+@keyframes enpj-rotate{to{transform:rotate(360deg)}}
+@keyframes enpj-reverse{to{transform:rotate(-360deg)}}
+@keyframes enpj-medal{
+  0%,100%{transform:rotate(-7deg) scale(.96)}
+  50%{transform:rotate(7deg) scale(1.06)}
+}
+@keyframes enpj-conveyor{to{transform:translateX(-50%)}}
+@keyframes enpj-crack{
+  0%,100%{transform:scaleX(1);opacity:.45}
+  50%{transform:scaleX(1.07);opacity:.8}
+}
+@keyframes enpj-spores{
+  0%,100%{transform:scale(1);opacity:.4}
+  50%{transform:scale(1.12);opacity:.8}
+}
+@keyframes enpj-drip{
+  0%,100%{transform:translateY(-12px)}
+  50%{transform:translateY(4px)}
+}
+@keyframes enpj-ledger{
+  0%{transform:scaleY(.15)}
+  55%{transform:scaleY(.95)}
+  100%{transform:scaleY(.45)}
+}
+@keyframes enpj-corrosion{
+  0%,100%{transform:scale(1);opacity:.4}
+  50%{transform:scale(1.08) rotate(1deg);opacity:.7}
+}
+@keyframes enpj-door-open{
+  0%,100%{transform:rotateY(-25deg)}
+  45%,65%{transform:rotateY(-75deg)}
+}
+@keyframes enpj-arrow{
+  0%,100%{transform:translateX(-3px)}
+  50%{transform:translateX(5px)}
+}
+@keyframes enpj-escape{
+  from{transform:translateX(-100%)}
+  to{transform:translateX(400%)}
+}
+@supports(animation-timeline:view()){
+  .enpj-page .enpj-decay span{
+    transform-origin:left;animation:enpj-reveal-decay linear both;
+    animation-timeline:view();animation-range:entry 0% cover 40%;
+  }
+  .enpj-page .enpj-corrosion::before{
+    animation:enpj-reveal-rot linear both;
+    animation-timeline:view();animation-range:entry 0% cover 50%;
+  }
+}
+@keyframes enpj-reveal-decay{
+  from{transform:scaleX(.1);opacity:.3}
+  to{transform:scaleX(1);opacity:1}
+}
+@keyframes enpj-reveal-rot{
+  from{transform:scale(.8);opacity:.1}
+  to{transform:scale(1.1);opacity:.8}
+}
+
+
+.enpj-page:has(.enpj-motion-toggle[open]) *,
+.enpj-page:has(.enpj-motion-toggle[open]) *::before,
+.enpj-page:has(.enpj-motion-toggle[open]) *::after{
+  animation:none!important;transition:none!important;
+}
+.enpj-page:has(.enpj-motion-toggle[open]) .enpj-door::before{
+  transform:rotateY(-65deg);
+}
+@media(prefers-reduced-motion:reduce){
+  .enpj-page *,.enpj-page *::before,.enpj-page *::after{
+    animation:none!important;transition:none!important;
+  }
+  .enpj-page .enpj-motion-toggle{display:none}
+  .enpj-page .enpj-door::before{transform:rotateY(-65deg)}
+}
+@media(max-width:480px){
+  .enpj-page{font-size:16px}
+  .enpj-page .enpj-cover{padding:22px 12px}
+  .enpj-page .enpj-controls{gap:6px}
+  .enpj-page .enpj-controls summary{letter-spacing:.4px;padding:8px}
+}</style><main class="enpj-page">
+  <div class="enpj-controls">
+    <details class="enpj-theme-toggle">
+      <summary>
+        <span class="enpj-switch"></span>
+        <span class="enpj-when-dark">ESCURO</span>
+        <span class="enpj-when-light">CLARO</span>
+      </summary>
+    </details>
+    <details class="enpj-motion-toggle">
+      <summary>
+        <span class="enpj-when-moving">Ⅱ PAUSAR ANIMAÇÕES</span>
+        <span class="enpj-when-paused">▶ RETOMAR ANIMAÇÕES</span>
+      </summary>
+    </details>
+  </div>
+
+  <header class="enpj-cover">
+    <div class="enpj-overline">O espetáculo da premiação</div>
+    <h1>A propaganda <span>pela propaganda.</span></h1>
+    <div class="enpj-trophy-art">
+      <div class="enpj-rays"></div>
+      <div class="enpj-medal"><span>★</span></div>
+    </div>
+    <div class="enpj-cover-caption">PRESTÍGIO · RECONHECIMENTO · EXPOSIÇÃO</div>
+  </header>
+
+  <div class="enpj-decay">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <article>
+    <section class="enpj-stage enpj-stage-1">
+      <header class="enpj-stage-header">
+        <span class="enpj-stage-number">ESTÁGIO 01 / 05</span>
+        <h2>Tudo que reluz</h2>
+      </header>
+      <div class="enpj-prose">
+        <p class="enpj-opening">Que alegria estar aqui no Énóis e poder falar do prêmio iBest!</p>
+
+        <p>Rapaz, ano passado eu fui estudar esse prêmio iBest pra entender algumas coisas. Por que ele existe? Como surgiu? Qual é o modelo de negócio dele? Como ele ganha dinheiro? Por que as pessoas pedem tanto pra votarem nelas?</p>
+
+        <p>Pô, sabe o que eu descobri? Esse prêmio surgiu em 1995, lá no início da internet comercial no Brasil, pra premiar os melhores sites brasileiros. Inclusive, o famoso provedor de internet iBest surgiu depois, em 2001. O prêmio foi descontinuado em 2008 e voltou em 2020.</p>
+      </div>
+    </section>
+
+    <section class="enpj-stage enpj-stage-2">
+      <header class="enpj-stage-header">
+        <span class="enpj-stage-number">ESTÁGIO 02 / 05</span>
+        <h2>A primeira rachadura</h2>
+      </header>
+      <div class="enpj-fracture"></div>
+      <div class="enpj-prose">
+        <p>Aí, agora, tem muita gente querendo ganhar o prêmio pra poder dizer que tem um prêmio, passar credibilidade pros patrocinadores e, potencialmente, conseguir que eles paguem valores mais altos.</p>
+
+        <p class="enpj-question">Mas, assim, quem é o iBest pra dizer quem produz o melhor conteúdo da internet?</p>
+
+        <p>Ele conseguiu construir uma marca, convencer as pessoas de que vale a pena disputar o prêmio dele e transformar isso num negócio!</p>
+
+        <p>E como o iBest ganha dinheiro? Comercializando espaços publicitários, patrocínios de categorias, ações promocionais durante a votação e até espaços de divulgação de marcas na própria cerimônia de premiação.</p>
+      </div>
+      <div class="enpj-machine">
+        <div class="enpj-belt">
+          <div class="enpj-ticket">$$$<small>EXPOSIÇÃO</small></div>
+          <div class="enpj-ticket">★<small>PRESTÍGIO</small></div>
+          <div class="enpj-ticket">$$$<small>PUBLICIDADE</small></div>
+          <div class="enpj-ticket">★<small>PRÊMIO</small></div>
+          <div class="enpj-ticket">$$$<small>PATROCÍNIO</small></div>
+          <div class="enpj-ticket">$$$<small>EXPOSIÇÃO</small></div>
+          <div class="enpj-ticket">★<small>PRESTÍGIO</small></div>
+          <div class="enpj-ticket">$$$<small>PUBLICIDADE</small></div>
+          <div class="enpj-ticket">★<small>PRÊMIO</small></div>
+          <div class="enpj-ticket">$$$<small>PATROCÍNIO</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="enpj-stage enpj-stage-3">
+      <header class="enpj-stage-header">
+        <span class="enpj-stage-number">ESTÁGIO 03 / 05</span>
+        <h2>Por baixo do verniz</h2>
+      </header>
+      <div class="enpj-residue"></div>
+      <div class="enpj-prose">
+        <p>Pra vocês terem uma ideia, em fevereiro de 2025, a Prefeitura de Porto Alegre firmou um contrato de patrocínio de <span class="enpj-money">R$ 700 mil</span> com a empresa responsável pelo iBest, para um evento de dois dias. Isso está publicado no Diário Oficial do Município!</p>
+
+        <p class="enpj-verdict">Ou seja, é simplesmente a propaganda pela propaganda.</p>
+
+        <p>Eu sei que existe também a premiação da Academia iBest, que conta com um júri de especialistas. Mas, na minha visão, ganhar pelo voto popular não certifica que aquele cara produz um bom conteúdo no canal. Demonstra a preferência do público que participou da votação e a capacidade de mobilização da sua audiência.</p>
+
+        <p class="enpj-question">E fica esse ciclo infinito, com os caras monetizando a atenção de quem, no final das contas? Da própria audiência dos canais dos youtubers!</p>
+      </div>
+      <div class="enpj-residue"></div>
+    </section>
+
+    <section class="enpj-stage enpj-stage-4">
+      <header class="enpj-stage-header">
+        <span class="enpj-stage-number">ESTÁGIO 04 / 05</span>
+        <h2>A engrenagem</h2>
+      </header>
+      <div class="enpj-cycle">
+        <div class="enpj-wheel"></div>
+        <div class="enpj-wheel-center">$$$</div>
+      </div>
+      <div class="enpj-prose">
+        <p>O youtuber divulga o iBest de graça, pede votos aos seus seguidores, os seguidores acessam a plataforma, e o iBest comercializa a exposição das marcas pra essa audiência.</p>
+
+        <p>Aí, quem ganha o prêmio pode usar esse reconhecimento pra se promover comercialmente.</p>
+
+        <p>Ou seja, são as próprias pessoas que, voluntariamente, ajudam o iBest a ganhar dinheiro. Por quê? Porque gostam do youtuber, querem vê-lo ganhar o prêmio e, muitas vezes, querem que ele continue ganhando dinheiro. Justo!</p>
+
+        <p class="enpj-verdict">Mas olha que negócio maravilhoso!</p>
+
+        <p>Claro que eles têm custos, né? Tem a plataforma, a equipe, a organização da votação e toda a estrutura da cerimônia pra fazer aquele showzinho, que também conta com patrocinadores.</p>
+
+        <p>Não sei quanto eles faturam nem quanto lucram. Mas o modelo de negócio é muito interessante: os próprios concorrentes mobilizam a audiência que torna a premiação comercialmente atrativa.</p>
+      </div>
+      <div class="enpj-ledger">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <section class="enpj-stage enpj-stage-5">
+      <header class="enpj-stage-header">
+        <span class="enpj-stage-number">ESTÁGIO 05 / 05</span>
+        <h2>O que sobra</h2>
+      </header>
+      <div class="enpj-corrosion"></div>
+      <div class="enpj-prose">
+        <p class="enpj-final-verdict">Como modelo de negócio, acho repugnante. Como certificação da qualidade do conteúdo pelo voto popular, acho uma besteira.</p>
+
+        <p class="enpj-disgust">Mas, assim, que besteira. Que besteira!</p>
+
+        <p class="enpj-last-line">Ai, ai, como é bom poder falar isso aqui!</p>
+      </div>
+      <div class="enpj-corrosion"></div>
+    </section>
+  </article>
+
+  <section class="enpj-references">
+    <h2>Fontes e referências:</h2>
+    <ul>
+      <li>
+        <strong>Exame:</strong> história da criação do prêmio em 1995 e do provedor em 2001.
+        <a target="_blank" rel="noopener noreferrer" href="https://exame.com/pme/uma-empresa-atras-da-outra/">https://exame.com/pme/uma-empresa-atras-da-outra/</a>
+      </li>
+      <li>
+        <strong>Canaltech:</strong> retorno do prêmio iBest em 2020, após 12 anos.
+        <a target="_blank" rel="noopener noreferrer" href="https://canaltech.com.br/internet/premio-ibest-volta-a-internet-apos-12-anos-e-com-curadoria-digital-171266/">https://canaltech.com.br/internet/premio-ibest-volta-a-internet-apos-12-anos-e-com-curadoria-digital-171266/</a>
+      </li>
+      <li>
+        <strong>Site oficial do iBest:</strong> oportunidades comerciais e de patrocínio da premiação.
+        <a target="_blank" rel="noopener noreferrer" href="https://premioibest.com/patrocinios/">https://premioibest.com/patrocinios/</a>
+      </li>
+      <li>
+        <strong>Live Marketing:</strong> parceria comercial entre iBest e DIEX MIDIA para ampliar as oportunidades de patrocínio e publicidade, anunciada em novembro de 2026.
+        <a target="_blank" rel="noopener noreferrer" href="https://livemarketing.com.br/creator-economy-ibest-diex-midia-patrocinio">https://livemarketing.com.br/creator-economy-ibest-diex-midia-patrocinio</a>
+      </li>
+      <li>
+        <strong>Diário Oficial de Porto Alegre:</strong> contrato nº 94112/2025, no valor de R$ 700 mil, referente ao patrocínio do prêmio iBest. Página 2.
+        <a target="_blank" rel="noopener noreferrer" href="https://dopaonlineupload.procempa.com.br/dopaonlineupload/5542_ce_20250212_executivo.pdf#page=2">https://dopaonlineupload.procempa.com.br/dopaonlineupload/5542_ce_20250212_executivo.pdf#page=2</a>
+      </li>
+      <li>
+        <strong>Regulamento oficial do iBest:</strong> critérios de seleção, votação popular e premiação.
+        <a target="_blank" rel="noopener noreferrer" href="https://premioibest.com/regulamento/">https://premioibest.com/regulamento/</a>
+      </li>
+      <li>
+        <strong>Academia iBest:</strong> composição e finalidade do júri de especialistas.
+        <a target="_blank" rel="noopener noreferrer" href="https://premioibest.com/academia-ibest/">https://premioibest.com/academia-ibest/</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="enpj-exit">
+    <div class="enpj-exit-label">EPÍLOGO / FORA DA ENGRENAGEM</div>
+
+    <a target="_blank" rel="noopener noreferrer" class="enpj-exit-link" href="https://enois.ia.br/blog/renanfranca">
+      <div class="enpj-portal">
+        <div class="enpj-broken-wheel"></div>
+        <div class="enpj-door"></div>
+      </div>
+
+      <span class="enpj-escape-text">
+        Se tiver a fim,
+        <strong>leia os outros posts do meu blog.</strong>
+      </span>
+
+      <span class="enpj-exit-action">
+        EXPLORAR O BLOG <span>→</span>
+      </span>
+    </a>
+
+    <div class="enpj-escape-track"></div>
+  </section>
+
+  <footer class="enpj-art">
+    <h2>A arte por trás desta página</h2>
+    <p><strong>Pearl Jam — Riot Act (2002)</strong><br>
+    Complementos: Vitalogy (1994) e Backspacer (2009).</p>
+
+    <p>Uma cerimônia aparentemente gloriosa que se decompõe diante do leitor. O ouro perde sua sedução, a superfície cria rachaduras, surgem resíduos e, finalmente, resta uma engrenagem comercial corroída. O desgosto nasce da compreensão.</p>
+
+    <div class="enpj-swatches">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <details>
+      <summary>Conheça as escolhas visuais</summary>
+
+      <p><strong>Influências</strong></p>
+      <ul>
+        <li><strong>Riot Act:</strong> teatralidade, ironia, sombras e decadência.</li>
+        <li><strong>Vitalogy:</strong> deterioração orgânica, superfícies envelhecidas e desconforto.</li>
+        <li><strong>Backspacer:</strong> exagero gráfico, sarcasmo e caricatura comercial.</li>
+      </ul>
+
+      <p><strong>Paleta cromática</strong></p>
+      <ul>
+        <li>#100E0D — Ébano: o palco escuro.</li>
+        <li>#D8AE5D — Ouro: a sedução do reconhecimento.</li>
+        <li>#778239 — Verde deteriorado: a perda do encanto.</li>
+        <li>#69282E — Vermelho coagulado: o desprezo final.</li>
+        <li>#B9D8AE — Verde suave: a saída da engrenagem.</li>
+      </ul>
+
+      <p><strong>Tipografia:</strong> Arial Black para o espetáculo e a indignação; Georgia para a argumentação; Courier New para a documentação e os registros comerciais.</p>
+
+      <p><strong>Movimento:</strong> medalha oscilante, rachaduras, esteira publicitária, resíduos pulsantes, engrenagens, barras abstratas e corrosão. As barras são elementos artísticos, não representam dados financeiros.</p>
+
+      <p><strong>Composição:</strong> cinco estágios de deterioração visual. As animações permanecem separadas do texto, permitindo que o leitor acompanhe a transformação sem perder a legibilidade.</p>
+
+      <p><strong>Epílogo:</strong> uma porta se abre no interior de uma engrenagem rompida. O convite para continuar lendo representa uma saída simbólica do ciclo comercial, substituindo o vermelho da corrosão por um verde mais sereno.</p>
+
+      <p>Interpretação artística independente e não oficial, sem reprodução de capas, logotipos ou obras da banda.</p>
+    </details>
+  </footer>
+</main></body></html>

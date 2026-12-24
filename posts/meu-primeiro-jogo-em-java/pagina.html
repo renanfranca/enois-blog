@@ -1,0 +1,311 @@
+<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; media-src https: data:; font-src data:; style-src 'unsafe-inline'; frame-src https://w.soundcloud.com; object-src 'none'; connect-src 'none'; worker-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>*{box-sizing:border-box}
+html,body{margin:0;}
+body{background:transparent;color:light-dark(#1a1a1a,#e8e6ff);color-scheme:light dark;padding:0;overflow-wrap:break-word;
+font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6{line-height:1.25;margin:.6em 0 .4em}
+p{margin:.5em 0}
+img,video,svg,canvas{max-width:100%;height:auto}
+figure{margin:.8em 0}
+audio{width:100%}
+figcaption{font-size:12px;color:light-dark(#666,#b3b0c9);margin-top:4px}
+a{color:light-dark(#7c3aed,#c4b5fd)}
+ul,ol{padding-left:1.4em}
+table{border-collapse:collapse;max-width:100%;font-size:13px}
+th,td{border:1px solid light-dark(#e3e3e3,#3f3d55);padding:5px 8px;text-align:left}
+pre{overflow-x:auto;background:light-dark(#f5f5f5,#221f33);color:light-dark(#1a1a1a,#e8e6ff);padding:10px;border-radius:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+blockquote{margin:.6em 0;padding-left:12px;border-left:3px solid light-dark(#ddd,#4a4860);color:light-dark(#555,#c8c6dc)}
+/* Onde vai um player embutido: o quadro não roda script, então o vídeo/áudio aparece logo abaixo
+   da página. Aqui fica a marca do lugar dele, para a página não perder a referência visual. */
+[data-enois-embed]{display:block;aspect-ratio:16/9;background:light-dark(#f2f2f5,#221f33);border-radius:10px;
+border:1px dashed light-dark(#cfcfd6,#4a4860);margin:.8em 0}</style></head><body><style>.enpj-page{--space:#080D17;--paper:#E9DFC8;--ink:#242424;--blue:#5D9EB9;--orange:#CD572E;box-sizing:border-box;width:100%;max-width:1020px;margin:0 auto;background:var(--paper);color:var(--ink);font:18px/1.75 Georgia,'Times New Roman',serif;overflow:hidden}
+.enpj-page *{box-sizing:border-box}
+.enpj-page a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.enpj-page a:focus-visible,.enpj-page summary:focus-visible{outline:3px solid var(--orange);outline-offset:5px}
+.enpj-page .enpj-hero{position:relative;isolation:isolate;overflow:hidden;min-height:390px;padding:clamp(32px,7vw,78px) clamp(24px,7vw,78px) 50px;color:#F1EDE6;background:var(--space)}
+.enpj-page .enpj-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#080D17 0%,#080D17EF 42%,#080D1799 100%), center/cover;opacity:.92}
+.enpj-page .enpj-kicker,.enpj-page .enpj-chapter,.enpj-page .enpj-hero-foot,.enpj-page .enpj-figure-label{font:700 11px/1.5 'Courier New',monospace;letter-spacing:.12em;text-transform:uppercase}
+.enpj-page .enpj-kicker{display:inline-block;padding-bottom:7px;border-bottom:2px solid var(--orange);color:#BADBE9}
+.enpj-page h1{max-width:810px;margin:35px 0 33px;font:900 clamp(44px,8.5vw,88px)/.99 'Arial Black',Impact,system-ui,sans-serif;letter-spacing:-.065em;text-wrap:balance}
+.enpj-page h1 em{font-style:normal;color:#8EBCD1}
+.enpj-page .enpj-hero-foot{display:flex;justify-content:space-between;gap:14px;max-width:750px;border-top:1px solid #8FA1B080;padding-top:14px;color:#D9DFE2}
+.enpj-page .enpj-hero-foot span:last-child{color:#FFC59B}
+.enpj-page .enpj-story{max-width:805px;margin:auto;padding:clamp(33px,6vw,66px) clamp(22px,6vw,66px) 42px}
+.enpj-page .enpj-part{margin:0 0 56px}
+.enpj-page .enpj-chapter{display:flex;align-items:center;gap:14px;margin:0 0 30px;color:#8C371E}
+.enpj-page .enpj-chapter:after{content:"";flex:1;border-top:1px solid #A99985}
+.enpj-page .enpj-story p{margin:0 0 1.32em}
+.enpj-page .enpj-story p:last-child{margin-bottom:0}
+.enpj-page .enpj-opening:first-letter{float:left;margin:.12em .1em 0 0;color:#B3492C;font:700 3.9em/.72 Georgia,serif}
+.enpj-page blockquote{margin:4px 0 26px;padding:9px 0 9px 24px;border-left:4px solid var(--orange);font-size:clamp(19px,2.5vw,23px);line-height:1.54;font-style:italic}
+.enpj-page blockquote p{margin:0}
+.enpj-page .enpj-aside{display:block;margin:22px 0 32px;padding:15px 20px;background:#DCC8A9;border-left:3px solid #9E492C;font:700 clamp(18px,2.7vw,24px)/1.4 system-ui,sans-serif}
+.enpj-page .enpj-reveal{border-block:1px solid #AD9583;margin:28px 0!important;padding:20px 0;color:#994024;font:800 clamp(23px,4vw,36px)/1.2 system-ui,sans-serif;letter-spacing:-.035em}
+.enpj-page .enpj-artifact{margin:2px 0 34px;padding:26px clamp(14px,4vw,34px) 18px;background:#090F19;color:#E6ECF1;text-align:center}
+.enpj-page .enpj-artifact .enpj-figure-label{display:block;text-align:left;color:#AFC7D1;margin:0 0 23px}
+.enpj-page .enpj-artifact img{display:block;width:min(100%,340px);height:auto;margin:0 auto;image-rendering:pixelated;border:1px solid #556675;background:#02060B}
+.enpj-page .enpj-artifact figcaption{padding-top:19px;text-align:left;font:12px/1.6 'Courier New',monospace;color:#C0D5DF;overflow-wrap:anywhere}
+.enpj-page .enpj-artifact a{color:#D2EAF6}
+.enpj-page code{padding:.1em .27em;color:#1E4153;background:#CFD7D1;font:0.88em 'Courier New',monospace;border-radius:2px}
+.enpj-page .enpj-six{margin:28px 0!important;padding:28px clamp(20px,4vw,32px);background:var(--space);color:#F1EDE6;border-top:5px solid var(--orange);font:800 clamp(23px,4vw,35px)/1.28 system-ui,sans-serif;letter-spacing:-.035em}
+.enpj-page .enpj-memory{margin:30px 0!important;padding:24px 0;border-top:1px solid #A99985;border-bottom:1px solid #A99985;color:#77321F;font-size:clamp(20px,3vw,25px);font-style:italic}
+.enpj-page .enpj-final{margin:35px 0!important;padding-left:20px;border-left:4px solid var(--orange);font:800 clamp(21px,3.5vw,30px)/1.35 system-ui,sans-serif}
+.enpj-page .enpj-video{margin:26px 0 0;padding:28px 24px;background:var(--space);color:#F0ECE6}
+.enpj-page .enpj-watch{display:block;padding:0 0 10px;color:#F1C5A4!important;font:800 clamp(20px,4vw,30px)/1.2 system-ui,sans-serif;text-decoration:none;border-bottom:1px solid #6E7C86}
+.enpj-page .enpj-watch:after{content:" ↗";color:var(--blue)}
+.enpj-page .enpj-video-url{display:block;margin-top:17px;font:13px/1.5 'Courier New',monospace;color:#C8DCE5!important}
+.enpj-page .enpj-ficha{border-top:5px solid var(--orange);padding:26px clamp(22px,6vw,66px) 32px;background:#D8CFBD;font:14px/1.6 system-ui,sans-serif;color:#282521}
+.enpj-page .enpj-ficha h2{margin:0 0 10px;font:800 17px/1.3 system-ui,sans-serif;letter-spacing:-.02em}
+.enpj-page .enpj-ficha p{max-width:740px;margin:0 0 15px}
+.enpj-page .enpj-ficha strong{font-weight:750}
+.enpj-page .enpj-swatches{display:flex;gap:5px;margin:15px 0 17px}
+.enpj-page .enpj-swatches span{height:14px;flex:1;min-width:0;border:1px solid #786F6440}
+.enpj-page .enpj-ficha details{margin-top:16px;border-top:1px solid #A69A85;padding-top:10px}
+.enpj-page .enpj-ficha summary{cursor:pointer;font-weight:750;display:list-item;margin-left:18px;padding:5px 0}
+.enpj-page .enpj-ficha details p{margin:13px 0 0}
+@media(max-width:540px){.enpj-page{font-size:17px;line-height:1.7}.enpj-page .enpj-hero{min-height:320px;padding-bottom:34px}.enpj-page h1{margin:30px 0 28px;font-size:clamp(41px,11vw,57px)}.enpj-page .enpj-hero-foot{flex-wrap:wrap}.enpj-page .enpj-part{margin-bottom:43px}.enpj-page blockquote{padding-left:17px}.enpj-page .enpj-story{padding-bottom:24px}}
+.enpj-page .enpj-power{position:absolute;z-index:3;right:clamp(24px,7vw,78px);top:24px}
+.enpj-page .enpj-power summary{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;color:#F1EDE6;font:700 11px/1.5 'Courier New',monospace;letter-spacing:.08em}
+.enpj-page .enpj-power summary{list-style:none}
+.enpj-page .enpj-power summary::-webkit-details-marker{display:none}
+.enpj-page .enpj-power-copy{text-align:right}
+.enpj-page .enpj-power-copy strong{display:block;color:#F3C29D;font-size:12px}
+.enpj-page .enpj-power-dark{display:none!important}
+.enpj-page .enpj-power-plate{position:relative;display:grid;place-items:center;width:44px;height:68px;flex:none;border:2px solid #857E72;border-radius:5px;background:linear-gradient(90deg,#B7AEA0,#F4EBDC 43%,#D8CFC0 77%,#B1A89B);box-shadow:inset 0 0 0 2px #E9E0D0,2px 3px 0 #0007}
+.enpj-page .enpj-power-plate:before,.enpj-page .enpj-power-plate:after{content:"";position:absolute;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#605E5A,#A9A399);box-shadow:inset 1px 1px 1px #49433C}
+.enpj-page .enpj-power-plate:before{top:5px}
+.enpj-page .enpj-power-plate:after{bottom:5px}
+.enpj-page .enpj-power-slot{position:relative;width:19px;height:33px;border:2px solid #79766F;border-radius:3px;background:#434446;box-shadow:inset 1px 1px 3px #000}
+.enpj-page .enpj-power-lever{position:absolute;left:2px;bottom:1px;width:11px;height:16px;border:1px solid #ADA391;border-radius:2px;background:linear-gradient(90deg,#9F9587,#FAF3E5 43%,#B8AB9A);box-shadow:0 1px 3px #0009;transform:skewY(12deg);transition:bottom .18s,transform .18s}
+.enpj-page .enpj-power summary:focus-visible .enpj-power-plate{outline:3px solid #F7B27D;outline-offset:4px}
+.enpj-page:has(.enpj-power details[open]){background:#111C28;color:#ECE7DD;color-scheme:dark}
+.enpj-page:has(.enpj-power details[open]) .enpj-power-light{display:none}
+.enpj-page:has(.enpj-power details[open]) .enpj-power-dark{display:block!important}
+.enpj-page:has(.enpj-power details[open]) .enpj-power-lever{bottom:14px;transform:skewY(-12deg)}
+.enpj-page:has(.enpj-power details[open]) .enpj-chapter{color:#F2B28B}
+.enpj-page:has(.enpj-power details[open]) .enpj-chapter:after{border-color:#687989}
+.enpj-page:has(.enpj-power details[open]) .enpj-opening:first-letter{color:#F0A77F}
+.enpj-page:has(.enpj-power details[open]) .enpj-aside{background:#273B48;color:#F5EEE3;border-color:#D97854}
+.enpj-page:has(.enpj-power details[open]) .enpj-reveal{color:#F3B28B;border-color:#667B89}
+.enpj-page:has(.enpj-power details[open]) code{color:#D5EDF5;background:#28424E}
+.enpj-page:has(.enpj-power details[open]) .enpj-memory{color:#F1B695;border-color:#667B89}
+.enpj-page:has(.enpj-power details[open]) .enpj-ficha{background:#1B2A36;color:#EEE9DF}
+.enpj-page:has(.enpj-power details[open]) .enpj-ficha details{border-color:#6C7A86}
+.enpj-page:has(.enpj-power details[open]) .enpj-swatches span{border-color:#D8E0E440}
+@media(max-width:540px){.enpj-page .enpj-power{position:relative;right:auto;top:auto;display:flex;justify-content:flex-end;margin:-8px 0 18px}}
+@media(prefers-reduced-motion:reduce){.enpj-page .enpj-power-lever{transition:none}}</style><main class="enpj-page">
+
+<header class="enpj-hero">
+<div class="enpj-power">
+<details>
+<summary><span class="enpj-power-copy">TEMA<strong class="enpj-power-light">CLARO</strong><strong class="enpj-power-dark">ESCURO</strong></span><span class="enpj-power-plate"><span class="enpj-power-slot"><span class="enpj-power-lever"></span></span></span></summary>
+</details>
+</div>
+<span class="enpj-kicker">Memórias de programação / SiFuture</span>
+<h1>Seis meses para ver <em>as estrelas se moverem.</em></h1>
+<div class="enpj-hero-foot">
+<span>JAVA / J2ME / PRIMEIRO JOGO</span>
+<span>UMA HISTÓRIA REAL</span>
+</div>
+</header>
+
+<article class="enpj-story">
+
+<section class="enpj-part">
+<div class="enpj-chapter">01 / A proposta</div>
+
+<p class="enpj-opening">Então, eu estava cursando o quarto período de Ciência da Computação e descobri que havia uma empresa de jogos em fase de incubação na própria universidade onde eu estudava.</p>
+
+<p>Na época, eu só sabia Portugol e Turbo Pascal, ainda no terminal!</p>
+
+<p>Aí fui lá e disse:</p>
+
+<blockquote>
+<p>"Olha, eu queria estagiar aqui. O que é que eu preciso saber?"</p>
+</blockquote>
+
+<p>O cara respondeu:</p>
+
+<blockquote>
+<p>"Olha, aqui é Java e a gente usa J2ME."</p>
+</blockquote>
+
+<p class="enpj-aside">Me xingou duas vezes, né? 🤣</p>
+
+<p>Aí ele falou:</p>
+
+<blockquote>
+<p>"Senta aqui que eu vou lhe mostrar."</p>
+</blockquote>
+
+<p>Pô, eu lembro como se fosse hoje!</p>
+
+</section>
+
+<section class="enpj-part">
+<div class="enpj-chapter">02 / Um céu feito de pontos</div>
+
+<p>Ele abriu o Paint, pintou o fundo de preto, escolheu o lápis na cor cinza e começou a fazer vários pontinhos. Depois, mudou a cor do lápis para branco e fez menos pontinhos brancos espalhados pela imagem.</p>
+
+<p>Aqui está a imagem que ele fez:</p>
+
+<figure class="enpj-artifact">
+<span class="enpj-figure-label">Arquivo original / background.png</span>
+
+<img src="https://raw.githubusercontent.com/renanfranca/sifuture/refs/heads/main/res/background.png" alt="Fundo de espaço estrelado com pontinhos cinzas e brancos, criado no Paint para o jogo SiFuture." loading="lazy">
+
+<figcaption>
+<a target="_blank" rel="noopener noreferrer" href="https://raw.githubusercontent.com/renanfranca/sifuture/refs/heads/main/res/background.png">https://raw.githubusercontent.com/renanfranca/sifuture/refs/heads/main/res/background.png</a>
+</figcaption>
+</figure>
+
+<p>Eu não estava entendendo nada do que ele estava fazendo!</p>
+
+<p>Aí ele salvou a imagem, abriu um editor de código, acho que era o Eclipse, escreveu um <code>for</code> em Java e executou.</p>
+
+<p>De repente, apareceu uma tela que parecia um céu estrelado! Os pontinhos cinzas eram estrelas com luz fraca, enquanto os pontinhos brancos eram estrelas com luz forte.</p>
+
+<p>Ele tinha criado a sensação de que aquilo era o espaço!</p>
+
+<p>Depois, voltou ao <code>for</code>, modificou o código e executou novamente.</p>
+
+<p>E o que aconteceu?</p>
+
+<p class="enpj-reveal">As estrelas começaram a se movimentar pela tela!</p>
+
+<p>Aí ele olhou pra mim e disse:</p>
+
+<blockquote>
+<p>"Olha, com isso aqui, crie um jogo e traga pra eu ver se você consegue a vaga. Pronto, já entendeu?"</p>
+</blockquote>
+
+<p>Eu fiquei olhando, sem responder, e depois disse:</p>
+
+<blockquote>
+<p>"Entendi."</p>
+</blockquote>
+
+</section>
+
+<section class="enpj-part">
+<div class="enpj-chapter">03 / Seis meses</div>
+
+<p>Imediatamente depois que respondi, ele pressionou Ctrl + A e, puf, apagou tudo!</p>
+
+<p>Rapaz, eu saí correndo de lá! 🤣</p>
+
+<p>Peguei papel e caneta e escrevi todo o código que tinha conseguido decorar!</p>
+
+<p>Só que eu não sabia absolutamente nada de Java! Nem sabia o que era o Eclipse, muito menos o plugin do J2ME!</p>
+
+<p>E como foi que eu fiz?</p>
+
+<p>Fui estudar pela documentação! Tive que descobrir o que era Java, como funcionava o Eclipse, o que era J2ME e como desenvolver um jogo com aquilo tudo!</p>
+
+<p class="enpj-six">Demorei seis meses! SEIS MESES para conseguir ter alguma coisa pra mostrar! 🤣</p>
+
+<p>E foram muitos desafios, porque, assim, pra eu conseguir fazer o jogo rodar no emulador de J2ME, acho que demorei uns dois meses! Dois meses para voltar a ver aquele espaço estrelado se movimentando novamente!</p>
+
+<p>E, quando eu vi que rodou, eu chorei, pô! Chorei! Fui até minha mãe e disse:</p>
+
+<blockquote>
+<p>"Mãe, consegui rodar no emulador! Vem ver!" 🤣</p>
+</blockquote>
+
+<p>E qual era esse jogo que eu estava fazendo na época? Era o SiFuture, né? O mesmo que agora estou utilizando agora para aprender kof no projeto <a target="_blank" rel="noopener noreferrer" href="https://github.com/renanfranca/kof-sifuture">kof-sifuture</a>!</p>
+
+</section>
+
+<section class="enpj-part">
+<div class="enpj-chapter">04 / A vaga e os encontros</div>
+
+<p>Aí voltei lá na empresa e o cara me disse:</p>
+
+<blockquote>
+<p>"Olha, a gente não tem mais a vaga, não. Você demorou seis meses!"</p>
+</blockquote>
+
+<p>Só que eu mostrei o jogo mesmo assim!</p>
+
+<p>Conheci dois programadores lá e continuei visitando a empresa. Às vezes, eles jogavam Dota, e eu ia lá jogar com eles também!</p>
+
+<p>Tinha um cara chamado Rauni que me ensinou muitas coisas! Ele me ajudava até à distância, mostrando que, no jogo, eu estava usando orientação a objetos, um conceito que eu também mal conhecia!</p>
+
+<p>Ele me disse:</p>
+
+<blockquote>
+<p>"Olha, o tiro da nave tem que ser um atributo da nave. Então, quando o método atirar é chamado, é a própria nave que tem que construir o tiro e gerenciar como ele será pintado na tela."</p>
+</blockquote>
+
+<p>E foi assim que comecei a entender os conceitos de programação orientada a objetos!</p>
+
+<p>Também fiz amizade com outro cara muito gente boa, o Danilo!</p>
+
+<p>O tempo passou, e eu não consegui a vaga naquela empresa. Claro que fiquei bem decepcionado, mas olha só o que aconteceu!</p>
+
+<p>O Rauni foi trabalhar na Tectoy! Ele tinha criado um programa que conseguia gerar mapas para jogos e, com essa ferramenta, conseguiu entrar na empresa! A gente continuou trocando ideia por e-mail.</p>
+
+<p>E o Danilo acabou sendo meu coorientador no TCC de Ciência da Computação! Me ajudou muito mesmo! Depois posso falar mais sobre como foi meu TCC!</p>
+
+<p>Ele revisou meu texto inteiro! O cara é super fã de Zelda! 🤣</p>
+
+<p>Ele também acabou saindo daquela empresa e foi trabalhar na IBM!</p>
+
+</section>
+
+<section class="enpj-part">
+<div class="enpj-chapter">05 / O que ficou</div>
+
+<p class="enpj-memory">Então, assim, eu não consegui a vaga de estágio, mas conheci pessoas interessantes que me ajudaram, me ensinaram e me guiaram!</p>
+
+<p>E é isso aí, velho!</p>
+
+<p class="enpj-final">Tem que viver! Tem que se jogar! É uma merda quando dá errado... 🤘🎸</p>
+
+<p>Aqui está o vídeo mostrando como o jogo ficou depois de um ano de trabalho! Esse video gravei na época.</p>
+
+<div class="enpj-video">
+<a target="_blank" rel="noopener noreferrer" class="enpj-watch" href="https://www.youtube.com/watch?v=1xMKYEy7Jqw">Ver o SiFuture funcionando no YouTube</a>
+<a target="_blank" rel="noopener noreferrer" class="enpj-video-url" href="https://www.youtube.com/watch?v=1xMKYEy7Jqw">https://www.youtube.com/watch?v=1xMKYEy7Jqw</a>
+</div>
+
+<br>
+
+<p>Consegui meu primeiro estágio por indicação, mas foi graças a esse jogo que, em vez de trabalhar com sistemas CRUD, tive a oportunidade de desenvolver para PDAs (dispositivos anteriores aos smartphones). Na época, eu acreditava que o futuro estava no desenvolvimento mobile e queria muito trabalhar nessa área!</p>
+
+<p>Se quiser jogar a versão atual de SiFuture, <a target="_blank" rel="noopener noreferrer" href="https://renanfranca.github.io/kof-sifuture/">clique aqui</a>!</p>
+
+</section>
+
+</article>
+
+<footer class="enpj-ficha">
+
+<h2>A arte por trás desta página</h2>
+
+<p><strong>Inspiração principal:</strong> Binaural (2000). <strong>Complemento:</strong> Vitalogy (1994). Um céu digital dos primeiros jogos encontra a textura de uma memória contada no papel.</p>
+
+<div class="enpj-swatches">
+<span style="background:#080D17"></span>
+<span style="background:#E9DFC8"></span>
+<span style="background:#242424"></span>
+<span style="background:#5D9EB9"></span>
+<span style="background:#CD572E"></span>
+</div>
+
+<details>
+<summary>Ver referências, cores e tipografia</summary>
+
+<p><strong>Álbuns:</strong> Binaural inspira o espaço profundo, os pontos de luz e o contraste azul; Vitalogy inspira o ritmo de relato, a mancha de papel e a organização editorial.</p>
+
+<p><strong>Paleta:</strong> quase preto #080D17 (céu e chamadas); pergaminho #E9DFC8 (leitura); grafite #242424 (texto); azul luminoso #5D9EB9 (luz e destaques); laranja #CD572E (marcadores e viradas).</p>
+
+<p><strong>Fontes:</strong> Georgia e Times New Roman para o relato; Arial Black, Impact e system-ui nos títulos e momentos de impacto; Courier New nos metadados e no código.</p>
+
+<p><strong>Composição:</strong> abertura de cartaz, capítulos sequenciais, diálogos recuados e a imagem original tratada como artefato digital. Interpretação independente, não oficial e sem reprodução de artes dos álbuns.</p>
+
+</details>
+
+</footer>
+
+</main></body></html>

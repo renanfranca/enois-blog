@@ -1,0 +1,588 @@
+<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; media-src https: data:; font-src data:; style-src 'unsafe-inline'; frame-src https://w.soundcloud.com; object-src 'none'; connect-src 'none'; worker-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>*{box-sizing:border-box}
+html,body{margin:0;}
+body{background:transparent;color:light-dark(#1a1a1a,#e8e6ff);color-scheme:light dark;padding:0;overflow-wrap:break-word;
+font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6{line-height:1.25;margin:.6em 0 .4em}
+p{margin:.5em 0}
+img,video,svg,canvas{max-width:100%;height:auto}
+figure{margin:.8em 0}
+audio{width:100%}
+figcaption{font-size:12px;color:light-dark(#666,#b3b0c9);margin-top:4px}
+a{color:light-dark(#7c3aed,#c4b5fd)}
+ul,ol{padding-left:1.4em}
+table{border-collapse:collapse;max-width:100%;font-size:13px}
+th,td{border:1px solid light-dark(#e3e3e3,#3f3d55);padding:5px 8px;text-align:left}
+pre{overflow-x:auto;background:light-dark(#f5f5f5,#221f33);color:light-dark(#1a1a1a,#e8e6ff);padding:10px;border-radius:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+blockquote{margin:.6em 0;padding-left:12px;border-left:3px solid light-dark(#ddd,#4a4860);color:light-dark(#555,#c8c6dc)}
+/* Onde vai um player embutido: o quadro não roda script, então o vídeo/áudio aparece logo abaixo
+   da página. Aqui fica a marca do lugar dele, para a página não perder a referência visual. */
+[data-enois-embed]{display:block;aspect-ratio:16/9;background:light-dark(#f2f2f5,#221f33);border-radius:10px;
+border:1px dashed light-dark(#cfcfd6,#4a4860);margin:.8em 0}</style></head><body><style>.enpj-page {
+  --bg:#080c13; --ink:#e5edf6; --muted:#a3b6ca; --panel:#101a27;
+  --panel2:#172637; --line:#34495d; --cyan:#83dce8; --gold:#f1bf70;
+  --red:#ffa59a; --blue:#a5baf4; --code:#03070d; --track:#233c4f;
+  position:relative; isolation:isolate; display:block; width:100%; max-width:1240px;
+  min-width:0; margin:auto; padding:clamp(10px,3vw,32px); background:var(--bg);
+  color:var(--ink); font:17px/1.72 Arial,sans-serif; overflow-wrap:anywhere; color-scheme:dark;
+}
+.enpj-page:has(.enpj-theme-toggle[open]) {
+  --bg:#eef2f5; --ink:#172c40; --muted:#455e71; --panel:#fff; --panel2:#dfe8ee;
+  --line:#8da4b5; --cyan:#006574; --gold:#80510b; --red:#a13329;
+  --blue:#374c98; --code:#dce6ee; --track:#b7ccd9; color-scheme:light;
+}
+.enpj-page,.enpj-page *,.enpj-page *::before,.enpj-page *::after {box-sizing:border-box}
+.enpj-page p {margin:0 0 1em}
+.enpj-page :is(h1,h2,h3) {margin:0; color:var(--ink); line-height:1.15}
+.enpj-page a {color:var(--cyan); text-decoration:underline; text-underline-offset:4px}
+.enpj-page a:hover {color:var(--gold)}
+.enpj-page :focus-visible {outline:3px solid var(--gold); outline-offset:3px}
+.enpj-page ::selection {background:var(--cyan); color:var(--bg)}
+.enpj-page .enpj-mono {font:700 11px/1.5 'Courier New',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--gold)}
+.enpj-page .enpj-bar,.enpj-page .enpj-ctl {display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+.enpj-page .enpj-bar {justify-content:space-between; margin-bottom:16px}
+.enpj-page .enpj-bar>.enpj-mono {color:var(--muted)}
+.enpj-page summary {cursor:pointer; list-style:none}
+.enpj-page summary::-webkit-details-marker {display:none}
+.enpj-page .enpj-ctl summary {display:flex; align-items:center; gap:8px; padding:10px 12px; min-height:44px; border:1px solid var(--line); background:var(--panel); font:700 11px/1.4 'Courier New',monospace}
+.enpj-page .enpj-switch {position:relative; width:28px; height:16px; flex-shrink:0; border:1px solid var(--cyan); border-radius:20px}
+.enpj-page .enpj-switch::after {content:''; position:absolute; top:2px; left:2px; width:10px; height:10px; border-radius:50%; background:var(--cyan); transition:transform .25s}
+.enpj-page details[open]>summary .enpj-switch::after {transform:translateX(12px)}
+.enpj-page :is(.enpj-l,.enpj-pa),.enpj-page:has(.enpj-theme-toggle[open]) .enpj-d,.enpj-page:has(.enpj-motion-toggle[open]) .enpj-mv {display:none}
+.enpj-page:has(.enpj-theme-toggle[open]) .enpj-l,.enpj-page:has(.enpj-motion-toggle[open]) .enpj-pa {display:inline}
+
+.enpj-page .enpj-h {display:grid; grid-template-columns:minmax(0,1fr); border:1px solid var(--line); border-top:3px solid var(--cyan); background:var(--panel); overflow:hidden}
+.enpj-page .enpj-hc {padding:clamp(22px,5vw,58px); min-width:0}
+.enpj-page .enpj-h h1 {font:900 clamp(42px,8vw,92px)/.95 'Arial Black',Arial,sans-serif; letter-spacing:-.065em; margin:20px 0 26px}
+.enpj-page .enpj-h h1 span {display:block; color:var(--cyan)}
+.enpj-page .enpj-hc p {font-size:clamp(19px,2.6vw,26px); line-height:1.48; margin:0}
+.enpj-page .enpj-m {position:relative; isolation:isolate; min-height:250px; overflow:hidden; background:radial-gradient(ellipse at center,var(--panel2),var(--bg) 72%)}
+.enpj-page .enpj-gridplane {position:absolute; inset:0; opacity:.5; background:linear-gradient(var(--track) 1px,transparent 1px),linear-gradient(90deg,var(--track) 1px,transparent 1px); background-size:26px 26px; animation:enpj-grid 18s linear infinite}
+@keyframes enpj-grid {to{background-position:26px 52px}}
+.enpj-page .enpj-orbit-system {position:absolute; inset:0; pointer-events:none}
+.enpj-page .enpj-o {position:absolute; top:50%; left:50%; width:206px; height:206px; border:1px solid var(--line); border-top:4px solid var(--cyan); border-bottom:4px solid var(--cyan); border-radius:50%; transform:translate(-50%,-50%); animation:enpj-spin 14s linear infinite}
+.enpj-page .enpj-o:nth-child(2) {width:170px; height:170px; border:2px dashed var(--gold); animation:enpj-spin 10s linear infinite reverse}
+.enpj-page .enpj-o:nth-child(3) {width:130px; height:130px; border:8px double var(--blue); border-right-color:transparent; animation-duration:7s}
+.enpj-page .enpj-o:nth-child(4) {width:86px; height:86px; border:1px dashed var(--cyan); border-bottom:5px solid var(--cyan); animation:enpj-spin 5s linear infinite reverse}
+.enpj-page .enpj-chip {position:absolute; top:50%; left:50%; width:40px; height:40px; background:var(--cyan); border:7px double var(--bg); transform:translate(-50%,-50%) rotate(45deg); animation:enpj-pulse 3.5s ease-in-out infinite}
+.enpj-page .enpj-satellite {position:absolute; top:50%; left:50%; width:224px; height:224px; transform:translate(-50%,-50%); animation:enpj-spin 18s linear infinite}
+.enpj-page .enpj-satellite::before {content:''; position:absolute; width:9px; height:9px; background:var(--gold); top:0; left:50%; transform:rotate(45deg)}
+.enpj-page .enpj-wire {position:absolute; left:0; width:100%; height:1px; background:var(--line); overflow:visible}
+.enpj-page .enpj-wire-a {top:23%}.enpj-page .enpj-wire-b {top:50%}.enpj-page .enpj-wire-c {top:77%}
+.enpj-page .enpj-wire::after {content:''; position:absolute; top:-2px; left:0; width:42px; height:5px; background:var(--cyan); animation:enpj-flow 5s linear infinite}
+.enpj-page .enpj-wire-b::after {background:var(--gold); animation-direction:reverse; animation-duration:4s}
+.enpj-page .enpj-wire-c::after {background:var(--blue); animation-duration:7s; animation-delay:-3s}
+.enpj-page .enpj-machine-label {position:absolute; bottom:10px; left:10px; padding:6px 9px; background:var(--panel); border:1px solid var(--line); color:var(--muted); font:700 10px/1.5 'Courier New',monospace}
+@keyframes enpj-spin {to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes enpj-pulse {0%,100%{transform:translate(-50%,-50%) rotate(45deg) scale(.85)}50%{transform:translate(-50%,-50%) rotate(45deg) scale(1.12)}}
+@keyframes enpj-flow {from{left:-50px}to{left:100%}}
+@keyframes enpj-float {0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+@keyframes enpj-orbit {to{transform:rotate(360deg)}}
+@keyframes enpj-tape {to{background-position:72px 0}}
+.enpj-page .enpj-read {max-width:740px; margin-inline:auto; min-width:0}
+.enpj-page .enpj-in {padding:clamp(25px,5vw,48px) 0 15px; font:clamp(18px,2vw,22px)/1.65 Georgia,serif}
+
+.enpj-page .enpj-ps {display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:14px; margin-bottom:35px}
+.enpj-page .enpj-pb {min-width:0; padding:clamp(20px,3vw,32px); background:var(--panel); border-left:4px solid var(--red)}
+.enpj-page .enpj-pb .enpj-mono {color:var(--red)}
+.enpj-page .enpj-pb h2 {font-size:clamp(25px,4vw,35px); margin:12px 0 20px}
+.enpj-page .enpj-fragments {display:flex; gap:6px; height:32px; align-items:center; overflow:hidden; margin-top:20px}
+.enpj-page .enpj-fragments i {width:12%; height:20px; border:1px solid var(--red); transform:skewX(-14deg)}
+.enpj-page .enpj-fragments i:nth-child(2n) {height:10px; background:var(--red); opacity:.65}
+.enpj-page .enpj-fragments i:nth-child(3n) {animation:enpj-float 3s ease-in-out infinite}
+.enpj-page .enpj-pt {min-width:0; padding:24px 18px; border-block:1px solid var(--line)}
+.enpj-page .enpj-pt .enpj-mono {color:var(--blue)}
+.enpj-page .enpj-pt p {margin:14px 0 0}
+.enpj-page .enpj-sketch {position:relative; height:90px; border:1px dashed var(--line); overflow:hidden; margin-bottom:18px}
+.enpj-page .enpj-sketch i {position:absolute; width:36%; height:56%; top:22%; left:18%; border:1px solid var(--blue); background:var(--panel); animation:enpj-float 5s ease-in-out infinite}
+.enpj-page .enpj-sketch i:nth-child(2) {left:34%; top:16%; border-color:var(--gold); animation-delay:-1.8s}
+.enpj-page .enpj-sketch i:nth-child(3) {left:50%; top:25%; border-color:var(--cyan); animation-delay:-3s}
+.enpj-page .enpj-r {position:relative; isolation:isolate; overflow:hidden; padding:clamp(22px,5vw,48px); border-block:1px solid var(--cyan); background:var(--panel); margin:28px 0}
+.enpj-page .enpj-r::before {content:''; position:absolute; z-index:-1; right:-115px; top:-75px; width:300px; height:300px; border:12px double var(--cyan); border-right-color:transparent; border-bottom-color:var(--gold); border-radius:50%; opacity:.15; animation:enpj-orbit 18s linear infinite; pointer-events:none}
+.enpj-page .enpj-r .enpj-mono {color:var(--cyan)}
+.enpj-page .enpj-r p {font-size:clamp(23px,4vw,39px); font-weight:800; line-height:1.3; letter-spacing:-.025em; max-width:740px; margin:15px 0}
+.enpj-page .enpj-circuit {display:flex; align-items:center; gap:5px; padding-top:10px; max-width:740px}
+.enpj-page .enpj-circuit i {width:26px; height:26px; flex-shrink:0; background:var(--bg); border:1px solid var(--cyan); display:grid; place-items:center}
+.enpj-page .enpj-circuit i::before {content:''; width:10px; height:10px; background:var(--cyan)}
+.enpj-page .enpj-circuit span {position:relative; flex:1; height:3px; background:var(--track); overflow:hidden}
+.enpj-page .enpj-circuit span::after {content:''; position:absolute; width:32px; height:3px; background:var(--cyan); animation:enpj-flow 3s linear infinite}
+.enpj-page .enpj-circuit span:nth-of-type(2)::after {background:var(--gold); animation-delay:-1.5s}
+.enpj-page .enpj-r+div>p:first-child {font:clamp(19px,2.5vw,24px)/1.6 Georgia,serif}
+.enpj-page .enpj-fr {display:grid; align-items:center; gap:15px; border-block:1px solid var(--gold); margin:28px 0 34px; padding:22px 0}
+.enpj-page .enpj-z {font:900 clamp(45px,9vw,90px)/1 'Arial Black',Arial,sans-serif; letter-spacing:-.08em; color:var(--gold)}
+.enpj-page .enpj-fr p {margin:0}
+
+.enpj-page .enpj-cy {position:relative; isolation:isolate; padding:clamp(16px,4vw,40px); margin:24px 0 44px; border-block:2px solid var(--gold); background:var(--panel)}
+.enpj-page .enpj-cy h2 {font:900 clamp(28px,5vw,50px)/1.1 'Arial Black',Arial,sans-serif; letter-spacing:-.04em; margin:12px 0 24px; max-width:700px}
+.enpj-page .enpj-cl {display:grid; grid-template-columns:minmax(0,1fr); gap:20px; list-style:none; margin:0; padding:0}
+.enpj-page .enpj-ph {--phase:var(--gold); position:relative; min-width:0; padding-bottom:8px; border-bottom:1px solid var(--line)}
+.enpj-page .enpj-ph:nth-child(2) {--phase:var(--cyan)}
+.enpj-page .enpj-ph:nth-child(3) {--phase:var(--red)}
+.enpj-page .enpj-ph .enpj-mono,.enpj-page .enpj-tm {color:var(--phase)}
+.enpj-page .enpj-tm {display:block; font:900 clamp(30px,4.2vw,45px)/1.1 'Arial Black',Arial,sans-serif; letter-spacing:-.05em; margin:7px 0 12px}
+.enpj-page .enpj-ph p {font-size:16px; line-height:1.65; margin-bottom:12px}
+.enpj-page .enpj-phase-art {position:relative; height:clamp(124px,19vw,190px); overflow:hidden; isolation:isolate; border-top:2px solid var(--phase); border-bottom:1px solid var(--line); margin-bottom:16px; background:radial-gradient(ellipse at center,var(--panel2),var(--bg) 78%)}
+.enpj-page .enpj-art-grid {position:absolute; inset:0; background:linear-gradient(var(--track) 1px,transparent 1px),linear-gradient(90deg,var(--track) 1px,transparent 1px); background-size:17px 17px; opacity:.5}
+.enpj-page .enpj-stage-core {position:absolute; top:50%; left:50%; width:88px; height:88px; transform:translate(-50%,-50%); border:1px dashed var(--phase)}
+.enpj-page .enpj-stage-core i {position:absolute; width:32px; height:32px; background:var(--panel2); border:2px solid var(--phase); box-shadow:inset 0 0 0 4px var(--bg)}
+.enpj-page .enpj-stage-core i:nth-child(1) {top:8px; left:8px; --dx:-35px; --dy:-24px}
+.enpj-page .enpj-stage-core i:nth-child(2) {top:8px; right:8px; --dx:35px; --dy:-24px}
+.enpj-page .enpj-stage-core i:nth-child(3) {bottom:8px; left:8px; --dx:-35px; --dy:24px}
+.enpj-page .enpj-stage-core i:nth-child(4) {bottom:8px; right:8px; --dx:35px; --dy:24px}
+.enpj-page .enpj-stage-core b {position:absolute; width:16px; height:16px; left:calc(50% - 8px); top:calc(50% - 8px); transform:rotate(45deg); background:var(--phase); border:3px double var(--bg)}
+.enpj-page .enpj-build .enpj-stage-core i {animation:enpj-assemble 5.8s ease-in-out infinite}
+.enpj-page .enpj-build .enpj-stage-core i:nth-child(2) {animation-delay:-.25s}
+.enpj-page .enpj-build .enpj-stage-core i:nth-child(3) {animation-delay:-.5s}
+.enpj-page .enpj-build .enpj-stage-core i:nth-child(4) {animation-delay:-.75s}
+@keyframes enpj-assemble {0%,12%{transform:translate(var(--dx),var(--dy)) rotate(-15deg);opacity:.45}45%,85%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(-15deg);opacity:.45}}
+.enpj-page .enpj-active .enpj-stage-core {border:2px solid var(--phase); animation:enpj-active 4s ease-in-out infinite}
+@keyframes enpj-active {0%,100%{transform:translate(-50%,-50%) scale(.96)}50%{transform:translate(-50%,-50%) scale(1.04)}}
+.enpj-page .enpj-active-orbit {position:absolute; width:118px; height:118px; top:50%; left:50%; border:1px solid var(--line); border-top:3px solid var(--cyan); border-bottom:3px solid var(--cyan); border-radius:50%; transform:translate(-50%,-50%); animation:enpj-spin 7s linear infinite}
+.enpj-page .enpj-active-orbit::after {content:''; position:absolute; top:4px; left:50%; width:7px; height:7px; border-radius:50%; background:var(--cyan)}
+.enpj-page .enpj-destroy .enpj-stage-core i {animation:enpj-disassemble 6.5s ease-in-out infinite}
+.enpj-page .enpj-destroy .enpj-stage-core i:nth-child(2) {animation-delay:-.25s}
+.enpj-page .enpj-destroy .enpj-stage-core i:nth-child(3) {animation-delay:-.5s}
+.enpj-page .enpj-destroy .enpj-stage-core i:nth-child(4) {animation-delay:-.75s}
+@keyframes enpj-disassemble {0%,20%{transform:translate(0,0);opacity:1}65%,90%{transform:translate(var(--dx),var(--dy)) rotate(22deg) scale(.55);opacity:.2}100%{transform:translate(0,0);opacity:1}}
+.enpj-page .enpj-stage-beam {position:absolute; left:0; right:0; bottom:8px; height:2px; background:var(--track); overflow:hidden}
+.enpj-page .enpj-stage-beam::after {content:''; position:absolute; width:32px; height:2px; background:var(--phase); animation:enpj-flow 4s linear infinite}
+.enpj-page .enpj-destroy .enpj-stage-beam::after {animation-direction:reverse; animation-duration:6s}
+.enpj-page .enpj-cycle-loop {position:relative; display:flex; gap:10px; align-items:center; margin:20px 0 8px; color:var(--muted)}
+.enpj-page .enpj-cycle-loop span {position:relative; flex:1; height:1px; background:var(--line); overflow:hidden}
+.enpj-page .enpj-cycle-loop span::after {content:''; position:absolute; top:0; width:36px; height:1px; background:var(--gold); animation:enpj-flow 5s linear infinite reverse}
+.enpj-page .enpj-cycle-loop i {width:21px; height:21px; border:2px solid var(--cyan); border-right-color:transparent; border-radius:50%; animation:enpj-orbit 5s linear infinite}
+.enpj-page .enpj-cycle-caption {color:var(--muted); font:12px/1.5 'Courier New',monospace; margin:8px 0 0}
+
+.enpj-page .enpj-tech {margin:28px auto 45px}
+.enpj-page .enpj-tech h2 {font-size:clamp(30px,5vw,48px); letter-spacing:-.04em; margin:12px 0 18px}
+.enpj-page .enpj-mod {border-bottom:1px solid var(--line); background:var(--panel); margin:10px 0}
+.enpj-page .enpj-mod>summary {display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:15px; padding:20px 16px; min-height:70px}
+.enpj-page .enpj-mod>summary:hover {background:var(--panel2)}
+.enpj-page .enpj-module-number {color:var(--cyan); font:700 clamp(22px,4vw,32px)/1 'Courier New',monospace}
+.enpj-page .enpj-mod>summary strong {display:block; font-size:clamp(18px,3vw,23px); line-height:1.3}
+.enpj-page .enpj-mod>summary small {display:block; color:var(--muted); font:12px/1.5 'Courier New',monospace; margin-top:5px}
+.enpj-page .enpj-expand {display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--line); color:var(--cyan)}
+.enpj-page .enpj-expand::after {content:'+';font-size:24px;line-height:1}
+.enpj-page .enpj-mod[open]>summary .enpj-expand::after {content:'−'}
+.enpj-page .enpj-b {padding:clamp(16px,3vw,28px); border-top:1px solid var(--line); min-width:0}
+.enpj-page .enpj-b>p:last-child {margin:0}
+.enpj-page .enpj-tech>div {padding:20px 0 5px}
+.enpj-page .enpj-terminal {min-width:0; border:1px solid var(--line); background:var(--code); margin:16px 0 24px}
+.enpj-page .enpj-terminal-head {display:flex; align-items:center; gap:6px; padding:10px 13px; background:var(--panel2); border-bottom:1px solid var(--line)}
+.enpj-page .enpj-terminal-head i {width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.enpj-page .enpj-terminal-head i:nth-child(2) {background:var(--blue)}
+.enpj-page .enpj-terminal-head i:nth-child(3) {background:var(--cyan)}
+.enpj-page .enpj-terminal-head span {margin-left:auto; color:var(--muted)}
+.enpj-page pre {max-width:100%; margin:0; padding:20px 14px; overflow:auto; white-space:pre; background:var(--code); color:var(--cyan); font:700 13px/1.7 'Courier New',monospace}
+.enpj-page code {font-family:'Courier New',monospace}
+.enpj-page :is(p,blockquote) code {background:var(--panel2); color:var(--cyan); padding:2px 5px; font-size:.9em}
+.enpj-page .enpj-tr {list-style:none; margin:16px 0 24px; padding:10px 12px 10px 22px; border-left:1px dashed var(--cyan)}
+.enpj-page .enpj-tr li {position:relative}
+.enpj-page .enpj-tr li::before {content:''; position:absolute; left:-22px; top:23px; width:15px; border-top:1px dashed var(--cyan)}
+.enpj-page .enpj-tr a {display:block; padding:12px 8px; min-height:44px; font:700 14px/1.5 'Courier New',monospace}
+.enpj-page .enpj-chat {margin:20px 0; border-top:1px solid var(--line); padding-top:18px}
+.enpj-page .enpj-ch {display:flex; align-items:center; gap:8px; color:var(--blue); margin-bottom:18px}
+.enpj-page .enpj-ch::before {content:''; width:12px;height:12px; background:var(--blue); border:3px double var(--panel); transform:rotate(45deg)}
+.enpj-page .enpj-chat blockquote {width:94%; margin:14px 0 22px auto; background:var(--panel2); border-right:3px solid var(--cyan); padding:17px; font-size:16px}
+.enpj-page .enpj-chat blockquote::before {content:'VOCÊ';display:block; margin-bottom:10px; color:var(--cyan);font:700 10px/1.5 'Courier New',monospace;letter-spacing:.14em}
+.enpj-page :is(.enpj-ok,.enpj-val) {padding:18px;border-left:3px solid var(--gold);background:var(--panel2);margin:18px 0}
+.enpj-page :is(.enpj-ok,.enpj-val) p {margin:0}
+.enpj-page .enpj-val {border-color:var(--cyan)}
+.enpj-page .enpj-doc {padding:16px 0 5px;border-top:1px dashed var(--line);font-size:14px}
+.enpj-page .enpj-doc a {display:block; min-height:44px; padding:8px 0; font-weight:bold}
+
+.enpj-page .enpj-c {padding:clamp(24px,5vw,44px) 0; border-top:3px solid var(--gold)}
+.enpj-page .enpj-c h2 {font:900 clamp(31px,6vw,59px)/1.05 'Arial Black',Arial,sans-serif;letter-spacing:-.045em;margin:14px 0 20px}
+.enpj-page .enpj-f {--film:var(--cyan);margin:0 0 36px;min-width:0;border:1px solid var(--line);background:var(--panel)}
+.enpj-page .enpj-fb {--film:var(--gold)}
+.enpj-page .enpj-ft {padding:clamp(18px,4vw,30px);border-left:5px solid var(--film)}
+.enpj-page .enpj-ft .enpj-mono {color:var(--film)}
+.enpj-page .enpj-film-id {display:block;color:var(--film);font:900 clamp(28px,6vw,52px)/1.1 'Arial Black',Arial,sans-serif;letter-spacing:-.045em;margin:10px 0 14px}
+.enpj-page .enpj-ft h3 {max-width:720px;font-size:clamp(18px,3vw,25px);line-height:1.45}
+.enpj-page .enpj-v {margin:0;background:#030507;padding:clamp(3px,1vw,9px);color:#e5edf6;border-block:1px solid var(--line)}
+.enpj-page .enpj-perforations {height:6px;margin:4px 0 8px;background:repeating-linear-gradient(90deg,#536574 0 10px,transparent 10px 18px);animation:enpj-tape 8s linear infinite}
+.enpj-page .enpj-screen-label {display:flex;justify-content:space-between;gap:8px;padding:6px 5px 12px;color:#b7c7d5;font:10px/1.5 'Courier New',monospace}
+.enpj-page .enpj-screen-frame {border:1px solid #536574;padding:2px;min-width:0}
+.enpj-page video {display:block;width:100%;max-width:100%;height:auto;min-height:140px;object-fit:contain;background:#030507;color-scheme:dark}
+.enpj-page .enpj-video-actions {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px}
+.enpj-page .enpj-video-actions a {display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:10px 16px;background:var(--panel2);border:1px solid var(--film);color:var(--film);font-weight:bold;font-size:14px;text-decoration:none}
+.enpj-page .enpj-play {width:0;height:0;border-block:7px solid transparent;border-left:12px solid var(--film);flex-shrink:0}
+.enpj-page .enpj-video-actions small {color:var(--muted);font:11px/1.5 'Courier New',monospace}
+.enpj-page .enpj-fl {display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
+.enpj-page .enpj-fl a {display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border:1px solid var(--line);font-size:13px;font-weight:bold;text-decoration:none;min-width:0}
+.enpj-page .enpj-fl a:hover,.enpj-page .enpj-video-actions a:hover {border-color:var(--gold);text-decoration:underline}
+.enpj-page .enpj-fl .enpj-live {flex:1 1 210px;gap:10px;background:var(--film);border-color:var(--film);color:var(--bg);font-size:15px}
+.enpj-page .enpj-live-signal {width:9px;height:9px;border-radius:50%;background:currentColor;flex-shrink:0;animation:enpj-signal 3s ease-in-out infinite}
+@keyframes enpj-signal {0%,100%{transform:scale(.8);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+.enpj-page .enpj-preview-note {margin:0;padding:0 14px 16px;color:var(--muted);font-size:13px;line-height:1.5}
+
+.enpj-page .enpj-p {margin:45px 0 35px}
+.enpj-page .enpj-pl {position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:12px;padding:clamp(20px,4vw,40px);background:var(--panel);border:1px solid var(--cyan);color:var(--ink);text-decoration:none;isolation:isolate;overflow:hidden;transition:border-color .3s,background .3s}
+.enpj-page .enpj-pl:hover {background:var(--panel2);border-color:var(--gold);color:var(--ink)}
+.enpj-page .enpj-portal-copy {position:relative;z-index:1;min-width:0}
+.enpj-page .enpj-pl small {display:block;color:var(--gold);font:700 11px/1.5 'Courier New',monospace;letter-spacing:.15em;margin-bottom:14px}
+.enpj-page .enpj-pl strong {display:block;font:900 clamp(22px,4vw,42px)/1.2 'Arial Black',Arial,sans-serif;letter-spacing:-.04em}
+.enpj-page .enpj-pl strong span {color:var(--cyan);text-decoration:underline;text-decoration-thickness:1px}
+.enpj-page .enpj-portal-address {display:block;margin-top:18px;color:var(--cyan);font:12px/1.6 'Courier New',monospace;text-decoration:underline}
+.enpj-page .enpj-g {position:relative;display:grid;place-items:center;height:150px;width:150px;margin:auto;overflow:hidden;color:var(--cyan)}
+.enpj-page .enpj-g::before,.enpj-page .enpj-g::after {content:'';position:absolute;inset:5px;border:4px double var(--cyan);border-left-color:transparent;border-radius:50%;animation:enpj-orbit 9s linear infinite}
+.enpj-page .enpj-g::after {inset:17px;border:2px dashed var(--gold);animation:enpj-orbit 6s linear infinite reverse}
+.enpj-page .enpj-g i {position:absolute;inset:29px;border:6px double var(--blue);border-top-color:transparent;border-bottom-color:transparent;border-radius:50%;animation:enpj-orbit 4s linear infinite}
+.enpj-page .enpj-g b {position:relative;font:700 38px/1 Arial,sans-serif;animation:enpj-arrow 2.5s ease-in-out infinite}
+@keyframes enpj-arrow {0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.enpj-page .enpj-portal-energy {position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--track);overflow:hidden;pointer-events:none}
+.enpj-page .enpj-portal-energy::before,.enpj-page .enpj-portal-energy::after {content:'';position:absolute;top:0;width:50px;height:4px;background:var(--cyan);animation:enpj-flow 3s linear infinite}
+.enpj-page .enpj-portal-energy::after {background:var(--gold);animation-duration:5s;animation-delay:-2s}
+.enpj-page .enpj-portal-top {position:absolute;top:0;left:0;width:100%;height:3px;background:repeating-linear-gradient(90deg,var(--cyan) 0 5px,transparent 5px 18px);opacity:.6;animation:enpj-tape 12s linear infinite;pointer-events:none}
+.enpj-page .enpj-art {border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:13px;line-height:1.65}
+.enpj-page .enpj-art h2 {font-size:17px;margin-bottom:14px}
+.enpj-page .enpj-sw {display:flex;flex-wrap:wrap;gap:4px;margin:15px 0}
+.enpj-page .enpj-sw span {display:block;width:42px;height:18px;border:1px solid var(--line)}
+.enpj-page .enpj-art details {padding:0 14px;background:var(--panel);border:1px solid var(--line)}
+.enpj-page .enpj-art summary {color:var(--cyan);min-height:44px;padding:12px 0;font-weight:bold}
+.enpj-page .enpj-art details[open] {padding-bottom:12px}
+@media(min-width:760px) {
+  .enpj-page .enpj-h,.enpj-page .enpj-ps {grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+  .enpj-page .enpj-ps {gap:28px}
+  .enpj-page .enpj-pt {margin-top:38px}
+  .enpj-page .enpj-fr {grid-template-columns:auto minmax(0,1fr);gap:32px}
+  .enpj-page .enpj-cl {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .enpj-page .enpj-pl {grid-template-columns:minmax(0,1fr) 150px}
+}
+@media(max-width:500px) {
+  .enpj-page {padding:10px;font-size:16px}
+  .enpj-page .enpj-mod>summary {gap:10px;padding:15px 12px}
+  .enpj-page .enpj-mod>summary small {font-size:11px}
+  .enpj-page .enpj-video-actions a {width:100%;justify-content:center}
+  .enpj-page .enpj-fl a {flex-grow:1}
+  .enpj-page .enpj-v {padding:3px}
+  .enpj-page .enpj-g {width:120px;height:120px}
+  .enpj-page .enpj-pl {text-align:center}
+}
+.enpj-page:has(.enpj-motion-toggle[open]) *, .enpj-page:has(.enpj-motion-toggle[open]) *::before, .enpj-page:has(.enpj-motion-toggle[open]) *::after {animation-play-state:paused!important;transition:none!important}
+@media(prefers-reduced-motion:reduce) {
+  .enpj-page *,.enpj-page *::before,.enpj-page *::after {animation:none!important;transition:none!important}
+  .enpj-page .enpj-motion-toggle {display:none}
+}</style><main class="enpj-page">
+<div class="enpj-bar"><span class="enpj-mono">ÉNÓIS // OPEN SOURCE</span>
+<div class="enpj-ctl">
+<details class="enpj-theme-toggle">
+<summary><span class="enpj-switch"></span><span class="enpj-d">ESCURO</span><span class="enpj-l">CLARO</span></summary>
+</details>
+
+<details class="enpj-motion-toggle">
+<summary><span class="enpj-switch"></span><span class="enpj-mv">MOVIMENTO ATIVO</span><span class="enpj-pa">MOVIMENTO PAUSADO</span></summary>
+</details>
+</div>
+</div>
+
+<header class="enpj-h">
+<div class="enpj-hc"><span class="enpj-mono">Development / Open source</span>
+<h1>Énóis <span>Preview</span></h1>
+
+<p>Finalmente fiz o que eu mais gosto: criei uma ferramenta para auxiliar no workflow de desenvolvimento!</p>
+</div>
+
+<div class="enpj-m">
+<div class="enpj-gridplane"></div>
+
+<div class="enpj-wire enpj-wire-a"></div>
+
+<div class="enpj-wire enpj-wire-b"></div>
+
+<div class="enpj-wire enpj-wire-c"></div>
+
+<div class="enpj-orbit-system">
+<div class="enpj-o"></div>
+
+<div class="enpj-o"></div>
+
+<div class="enpj-o"></div>
+
+<div class="enpj-o"></div>
+
+<div class="enpj-chip"></div>
+
+<div class="enpj-satellite"></div>
+</div>
+
+<div class="enpj-machine-label">PREVIEW ENGINE // WORKFLOW</div>
+</div>
+</header>
+
+<div class="enpj-in enpj-read">
+<p>Normalmente, primeiro eu faço pra mim e depois compartilho com os outros, se achar interessante. Essa, em específico, é pra ajudar as pessoas que estão contribuindo com o Énóis no open source.</p>
+</div>
+
+<section>
+<div class="enpj-ps">
+<div class="enpj-pb"><span class="enpj-mono">Review / Frontend</span>
+<h2>Qual foi o problema que eu enxerguei?</h2>
+
+<p>Quando uma pessoa fazia uma contribuição na parte do frontend, ela tinha que colocar prints e vídeos pra comprovar as alterações. Mas, mesmo assim, isso não era suficiente, porque ela poderia ter alterado outras partes do sistema, e quem estava fazendo o review queria ter uma confirmação visual de que tudo estava funcionando corretamente.</p>
+
+<div class="enpj-fragments"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="enpj-pt">
+<div class="enpj-sketch"><i></i><i></i><i></i></div>
+<span class="enpj-mono">Issue / Prototipação</span>
+<p>Outro ponto que observei é que algumas pessoas com habilidade de programação, ao abrirem uma issue, faziam um protótipo e gravavam um vídeo para demonstrá-lo. Aí eu pensei que isso também poderia ser resolvido.</p>
+</div>
+</div>
+
+<div class="enpj-r"><span class="enpj-mono">A solução</span>
+<p>Então, criei o <a target="_blank" rel="noopener noreferrer" href="https://github.com/renanfranca/enois-preview">Énóis Preview</a>! E ele já está disponível como open source também.</p>
+
+<div class="enpj-circuit"><i></i><span></span><i></i><span></span><i></i></div>
+</div>
+
+<div class="enpj-read">
+<p><strong>O que é que ele faz?</strong> Ele cria uma imagem de um cenário que você montou com as versões que quiser dos projetos do Énóis.</p>
+
+<p>Ou seja, você consegue disponibilizar para quem vai revisar seu pull request exatamente o cenário em que fez a correção. A pessoa vai ter acesso, por meio de um link, ao cenário real, podendo interagir com o sistema e visualizar as alterações que você fez.</p>
+
+<p>Você também pode criar um protótipo na sua máquina e disponibilizá-lo por meio de um link junto à sua issue.</p>
+
+<div class="enpj-fr"><span class="enpj-z">R$ 0</span>
+<p><strong>Isso tudo de graça!</strong> Nenhum custo, apenas utilizando ferramentas que disponibilizam cotas gratuitas e respeitando os limites dessas cotas.</p>
+</div>
+</div>
+</section>
+
+<section class="enpj-cy"><span class="enpj-mono">Infraestrutura sob demanda</span>
+<h2>O ciclo de vida do ambiente</h2>
+
+<ol class="enpj-cl">
+<li class="enpj-ph">
+<div class="enpj-phase-art enpj-build">
+<div class="enpj-art-grid"></div>
+
+<div class="enpj-stage-core"><i></i><i></i><i></i><i></i><b></b></div>
+<span class="enpj-stage-beam"></span></div>
+<span class="enpj-mono">01 / Inicialização</span><strong class="enpj-tm">Até 3 min</strong>
+<p>O ambiente é montado assim que alguém clica no link. Esse processo leva até 3 minutos.</p>
+</li>
+
+<li class="enpj-ph">
+<div class="enpj-phase-art enpj-active">
+<div class="enpj-art-grid"></div>
+
+<div class="enpj-stage-core"><i></i><i></i><i></i><i></i><b></b></div>
+
+<div class="enpj-active-orbit"></div>
+<span class="enpj-stage-beam"></span></div>
+<span class="enpj-mono">02 / Ambiente pronto</span><strong class="enpj-tm">Imediato</strong>
+<p>Depois que o ambiente está montado, quem clicar no link terá acesso imediato enquanto ele estiver ativo.</p>
+</li>
+
+<li class="enpj-ph">
+<div class="enpj-phase-art enpj-destroy">
+<div class="enpj-art-grid"></div>
+
+<div class="enpj-stage-core"><i></i><i></i><i></i><i></i><b></b></div>
+<span class="enpj-stage-beam"></span></div>
+<span class="enpj-mono">03 / Inatividade</span><strong class="enpj-tm">10 min</strong>
+<p>Após 10 minutos sem ninguém utilizar o link, todo o ambiente é destruído para não gastar a cota gratuita.</p>
+</li>
+</ol>
+
+<div class="enpj-cycle-loop"><span></span><i></i><span></span></div>
+
+<p class="enpj-cycle-caption">Representação ilustrativa do ciclo, não um indicador do estado atual do ambiente.</p>
+</section>
+
+<section class="enpj-tech enpj-read"><span class="enpj-mono">Manual interativo</span>
+<h2>Como utilizar</h2>
+
+<p>Agora vou entrar na parte técnica e explicar como usar a ferramenta, o que é bem tranquilo. Para não ficar muito longo, não vou explicar como ela funciona por trás.</p>
+
+<details class="enpj-mod">
+<summary><span class="enpj-module-number">00</span><span><strong>Instalação</strong><small>npm / Expandir instruções</small></span><span class="enpj-expand"></span></summary>
+
+<div class="enpj-b">
+<p>Para começar, instale o Énóis Preview usando o npm:</p>
+
+<div class="enpj-terminal">
+<div class="enpj-terminal-head"><i></i><i></i><i></i><span class="enpj-mono">Bash / Install</span></div>
+
+<pre><code>npm install -g enois-preview</code></pre>
+</div>
+
+<p>Por enquanto, não vamos utilizá-lo. Em seguida, você vai criar, no seu ambiente local, um cenário que simule o bug ou a feature que deseja demonstrar.</p>
+</div>
+</details>
+
+<details class="enpj-mod">
+<summary><span class="enpj-module-number">AI</span><span><strong>Preparação do cenário</strong><small>Repositórios / H2 / Conversa com a IA</small></span><span class="enpj-expand"></span></summary>
+
+<div class="enpj-b">
+<p><strong>Como é que eu faço isso?</strong></p>
+
+<p>Eu crio uma pasta chamada <code>enois</code> e, dentro dela, faço o clone dos seguintes repositórios:</p>
+
+<ul class="enpj-tr">
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/rede-enois/enois-frontend">enois-frontend ↗</a></li>
+
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/rede-enois/enois-backend">enois-backend ↗</a></li>
+
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/rede-enois/enois-design-system">enois-design-system ↗</a></li>
+</ul>
+
+<p>Aí eu vou até o meu agente de IA. Atualmente, estou usando o Claude, mas funcionaria com o GPT ou qualquer outro agente que você utilize.</p>
+
+<div class="enpj-chat">
+<div class="enpj-ch enpj-mono">Conversa com o agente</div>
+
+<p>Começo a conversar com ele. Vamos usar um bug como exemplo:</p>
+
+<blockquote>"Olhe, eu detectei um bug. Ele acontece nessa situação, nesse determinado cenário..."</blockquote>
+
+<p>Você vai conversando até que a IA demonstre que entendeu o bug. Quando isso acontecer, você pede:</p>
+
+<blockquote>"Agora eu quero que você crie esse cenário que descrevi utilizando o H2 em disco. Não se esqueça de utilizar a branch <code>qa</code> atualizada com a <code>upstream/qa</code>."</blockquote>
+
+<p>Depois que a IA criar o cenário, você pede:</p>
+
+<blockquote>"Teste esse cenário para mim e tire prints da tela que comprovem o comportamento."</blockquote>
+</div>
+
+<div class="enpj-ok">
+<p><strong>Pronto!</strong> Agora você tem um cenário funcionando e evidências de que ele reproduz o comportamento que deseja demonstrar.</p>
+</div>
+</div>
+</details>
+
+<div>
+<p>É nesse momento que entra o Énóis Preview. São apenas dois passos: um para realizar o setup e outro para publicar o cenário, conforme os comandos a seguir.</p>
+</div>
+
+<details class="enpj-mod">
+<summary><span class="enpj-module-number">01</span><span><strong>1. Fazer o setup</strong><small>Configuração privada / setup</small></span><span class="enpj-expand"></span></summary>
+
+<div class="enpj-b">
+<p>Peça ao agente para preparar um arquivo de configuração privado com os caminhos absolutos dos três repositórios, do banco de dados H2 e do driver H2 correspondente.</p>
+
+<p>Peça também para incluir os IDs e os nomes das contas fictícias que poderão ser utilizadas para acessar a demonstração. Depois, execute o comando de setup, informando o caminho desse arquivo, e siga as instruções do terminal.</p>
+
+<div class="enpj-terminal">
+<div class="enpj-terminal-head"><i></i><i></i><i></i><span class="enpj-mono">Bash / Setup</span></div>
+
+<pre><code>enois-preview setup --config /caminho/absoluto/enois/preview.config.json</code></pre>
+</div>
+
+<div class="enpj-doc"><span class="enpj-mono">Documentação / GitHub</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/renanfranca/enois-preview/blob/main/docs/pt-BR/RECIPES.md#8-usar-meus-próprios-dados">Receita de configuração com seu próprio banco de dados: ↗</a></div>
+</div>
+</details>
+
+<details class="enpj-mod">
+<summary><span class="enpj-module-number">02</span><span><strong>2. Publicar o cenário</strong><small>Publish / Validação / Compartilhamento</small></span><span class="enpj-expand"></span></summary>
+
+<div class="enpj-b">
+<p>Escolha um nome para o cenário. Se houver alterações no código que você queira demonstrar, faça o commit delas antes de publicar, porque o Énóis Preview utiliza o commit atual de cada repositório.</p>
+
+<p>Na primeira publicação com esse nome, ele captura os dados do H2 configurado.</p>
+
+<div class="enpj-terminal">
+<div class="enpj-terminal-head"><i></i><i></i><i></i><span class="enpj-mono">Bash / Publish</span></div>
+
+<pre><code>enois-preview publish reproducao-do-bug</code></pre>
+</div>
+
+<div class="enpj-val">
+<p>Quando o comando retornar <code>status: "validated"</code>, abra a <code>url</code> retornada e confira o cenário.</p>
+</div>
+
+<p>Depois, coloque o link no PR ou na issue, junto com os passos para reproduzir o cenário e o resultado esperado. As contas e as senhas da demonstração aparecem na página de entrada do preview.</p>
+
+<div class="enpj-doc"><span class="enpj-mono">Documentação / GitHub</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/renanfranca/enois-preview/blob/main/docs/pt-BR/RECIPES.md#9-mostrar-no-pr-que-o-problema-foi-resolvido">Receita para compartilhar o preview: ↗</a></div>
+</div>
+</details>
+</section>
+
+<section>
+<header class="enpj-c"><span class="enpj-mono">Énóis Preview / Screening room</span>
+<h2>Veja em funcionamento.</h2>
+
+<p>Por fim, seguem duas demonstrações em vídeo de cenários que criei utilizando essa ferramenta:</p>
+</header>
+
+<article class="enpj-f">
+<header class="enpj-ft"><span class="enpj-mono">Demonstração 01 / Correção</span><span class="enpj-film-id">PR #1188</span>
+<h3>Um pull request que fiz para corrigir um bug:</h3>
+</header>
+
+<figure class="enpj-v">
+<div class="enpj-screen-label"><span>ÉNÓIS PREVIEW</span><span>01 / MP4</span></div>
+
+<div class="enpj-perforations"></div>
+
+<div class="enpj-screen-frame"><video controls="" playsinline="" preload="metadata" src="https://renanfranca.github.io/enois/enois-pr-1188-demonstracao.mp4">Seu navegador não suporta este vídeo.</video></div>
+
+<div class="enpj-perforations"></div>
+</figure>
+
+<div class="enpj-video-actions"><a target="_blank" rel="noopener noreferrer" href="https://renanfranca.github.io/enois/enois-pr-1188-demonstracao.mp4"><span class="enpj-play"></span>Vídeo: assistir em outra aba ↗</a><small>REPRODUÇÃO / TELA CHEIA</small></div>
+
+<div class="enpj-fl"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Rede-ENois/enois-frontend/pull/1188">PR #1188 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Rede-ENois/enois-frontend/issues/1147">Issue de origem #1147 ↗</a><a target="_blank" rel="noopener noreferrer" class="enpj-live" href="https://enois-preview-launcher.renan-andradefranca.workers.dev/preview/pr-1188-novas-fbf08830eb0e363d">Link do Énóis Preview ↗<span class="enpj-live-signal"></span></a></div>
+
+<p class="enpj-preview-note">Primeiro acesso: até 3 minutos para montar o ambiente. Se já estiver ativo, o acesso é imediato.</p>
+</article>
+
+<article class="enpj-f enpj-fb">
+<header class="enpj-ft"><span class="enpj-mono">Demonstração 02 / Reprodução</span><span class="enpj-film-id">ISSUE #1230</span>
+<h3>Uma issue que abri para demonstrar um comportamento incorreto do sistema:</h3>
+</header>
+
+<figure class="enpj-v">
+<div class="enpj-screen-label"><span>ÉNÓIS PREVIEW</span><span>02 / MP4</span></div>
+
+<div class="enpj-perforations"></div>
+
+<div class="enpj-screen-frame"><video controls="" playsinline="" preload="metadata" src="https://renanfranca.github.io/enois/enois-issue-1230-demonstracao.mp4">Seu navegador não suporta este vídeo.</video></div>
+
+<div class="enpj-perforations"></div>
+</figure>
+
+<div class="enpj-video-actions"><a target="_blank" rel="noopener noreferrer" href="https://renanfranca.github.io/enois/enois-issue-1230-demonstracao.mp4"><span class="enpj-play"></span>Vídeo: assistir em outra aba ↗</a><small>REPRODUÇÃO / TELA CHEIA</small></div>
+
+<div class="enpj-fl"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Rede-ENois/enois-backend/issues/1230">Issue #1230 ↗</a><a target="_blank" rel="noopener noreferrer" class="enpj-live" href="https://enois-preview-launcher.renan-andradefranca.workers.dev/preview/issue-filtro-novas-2e704bbf71b7fc9d">Link do Énóis Preview ↗<span class="enpj-live-signal"></span></a></div>
+
+<p class="enpj-preview-note">Primeiro acesso: até 3 minutos para montar o ambiente. Se já estiver ativo, o acesso é imediato.</p>
+</article>
+</section>
+
+<div class="enpj-p"><a target="_blank" rel="noopener noreferrer" class="enpj-pl" href="https://enois.ia.br/blog/renanfranca"><span class="enpj-portal-top"></span><span class="enpj-portal-copy"><small>PROGRAMO PORQUE GOSTO! // CONTINUE EXPLORANDO</small><strong>se tiver a fim, <span>leia os outros posts do meu blog.</span></strong><span class="enpj-portal-address">enois.ia.br/blog/renanfranca ↗</span></span><span class="enpj-g"><i></i><b>↗</b></span><span class="enpj-portal-energy"></span></a></div>
+
+<footer class="enpj-art">
+<h2>A arte por trás desta página</h2>
+
+<p><strong>Pearl Jam / Dark Matter (2024)</strong><br>Complementos: Binaural (2000), Lightning Bolt (2013) e No Code (1996).</p>
+
+<p>Conceito: transformar uma ideia de desenvolvimento em energia, matéria e, finalmente, uma experiência com a qual outras pessoas podem interagir.</p>
+
+<div class="enpj-sw"><span style="background:#080c13" title="Negro cósmico"></span><span style="background:#83dce8" title="Ciano energético"></span><span style="background:#f1bf70" title="Dourado"></span><span style="background:#a5baf4" title="Azul estelar"></span><span style="background:#ffa59a" title="Coral"></span></div>
+
+<details>
+<summary>Explorar a direção de arte +</summary>
+
+<p><strong>Dark Matter:</strong> energia, movimento orbital e contraste luminoso.</p>
+
+<p><strong>Binaural:</strong> profundidade, partículas e circulação de dados.</p>
+
+<p><strong>Lightning Bolt:</strong> sinalização, geometria e títulos incisivos.</p>
+
+<p><strong>No Code:</strong> fragmentação, assimetria e mudanças de linguagem visual ao longo da leitura.</p>
+
+<p><strong>Paleta:</strong> negro #080C13 para profundidade; ciano #83DCE8 para conexões e ambiente ativo; dourado #F1BF70 para revelações e inicialização; azul #A5BAF4 para prototipação; coral #FFA59A para representar o problema e a inatividade. As versões claras adaptam essas funções ao contraste de leitura.</p>
+
+<p><strong>Tipografia:</strong> Arial Black nos títulos, Georgia nas pausas editoriais, Arial na leitura e Courier New nas interfaces técnicas.</p>
+
+<p><strong>Composição:</strong> abertura tecnológica, fragmentos editoriais, revelação central, ciclo de infraestrutura sob demanda, manual expansível, sala de cinema digital e um portal de continuidade para o blog. Cada momento possui seu próprio ritmo visual.</p>
+
+<p><strong>Movimento:</strong> circuitos, órbitas, fragmentos flutuantes, construção e dispersão do ambiente e película cinematográfica, sem deslocar o texto durante a leitura. O controle de movimento e a preferência por movimento reduzido suspendem os efeitos.</p>
+
+<p>Interpretação artística independente, não oficial, sem reprodução das obras da banda.</p>
+</details>
+</footer>
+</main></body></html>

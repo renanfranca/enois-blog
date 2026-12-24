@@ -1,0 +1,151 @@
+<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; media-src https: data:; font-src data:; style-src 'unsafe-inline'; frame-src https://w.soundcloud.com; object-src 'none'; connect-src 'none'; worker-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>*{box-sizing:border-box}
+html,body{margin:0;}
+body{background:transparent;color:light-dark(#1a1a1a,#e8e6ff);color-scheme:light dark;padding:0;overflow-wrap:break-word;
+font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6{line-height:1.25;margin:.6em 0 .4em}
+p{margin:.5em 0}
+img,video,svg,canvas{max-width:100%;height:auto}
+figure{margin:.8em 0}
+audio{width:100%}
+figcaption{font-size:12px;color:light-dark(#666,#b3b0c9);margin-top:4px}
+a{color:light-dark(#7c3aed,#c4b5fd)}
+ul,ol{padding-left:1.4em}
+table{border-collapse:collapse;max-width:100%;font-size:13px}
+th,td{border:1px solid light-dark(#e3e3e3,#3f3d55);padding:5px 8px;text-align:left}
+pre{overflow-x:auto;background:light-dark(#f5f5f5,#221f33);color:light-dark(#1a1a1a,#e8e6ff);padding:10px;border-radius:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+blockquote{margin:.6em 0;padding-left:12px;border-left:3px solid light-dark(#ddd,#4a4860);color:light-dark(#555,#c8c6dc)}
+/* Onde vai um player embutido: o quadro não roda script, então o vídeo/áudio aparece logo abaixo
+   da página. Aqui fica a marca do lugar dele, para a página não perder a referência visual. */
+[data-enois-embed]{display:block;aspect-ratio:16/9;background:light-dark(#f2f2f5,#221f33);border-radius:10px;
+border:1px dashed light-dark(#cfcfd6,#4a4860);margin:.8em 0}</style></head><body><style>.enpj-page{--bg:#151315;--panel:#211b1d;--ink:#f4ede3;--muted:#cbbcb5;--red:#ff7770;--edge:#755355;--gold:#edc182;--paper:#f5ecdf;background:var(--bg);color:var(--ink);font:17px/1.75 Georgia,serif;padding:18px clamp(15px,4vw,42px) 50px;max-width:100%;overflow:hidden;isolation:isolate}
+.enpj-page:has(.enpj-theme-toggle[open]){--bg:#f0e7da;--panel:#fff8ec;--ink:#261c1e;--muted:#685354;--red:#a02b2d;--edge:#a28d86;--gold:#80521a;--paper:#fff8ec}
+.enpj-page *,.enpj-page *:before,.enpj-page *:after{box-sizing:border-box}
+.enpj-page :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.enpj-page ::selection{background:var(--red);color:var(--paper)}
+.enpj-page .enpj-wrap{max-width:1000px;margin:auto}
+.enpj-page .enpj-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font:700 11px/1.4 'Courier New',monospace;letter-spacing:1.4px;color:var(--muted)}
+.enpj-page .enpj-beacon{display:flex;align-items:center;gap:9px}
+.enpj-page .enpj-beacon:before{content:"";width:8px;height:8px;background:var(--red);border-radius:50%;animation:enpj-blink 2s infinite}
+.enpj-page .enpj-theme-toggle summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);list-style:none}
+.enpj-page .enpj-theme-toggle summary::-webkit-details-marker,.enpj-page .enpj-art summary::-webkit-details-marker{display:none}
+.enpj-page .enpj-knob{width:33px;height:18px;border:1px solid var(--red);border-radius:20px;padding:2px;display:flex;align-items:center}
+.enpj-page .enpj-knob:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--red);transition:transform .25s}
+.enpj-page:has(.enpj-theme-toggle[open]) .enpj-knob:before{transform:translateX(15px)}
+.enpj-page .enpj-light{display:none}
+.enpj-page:has(.enpj-theme-toggle[open]) .enpj-dark{display:none}
+.enpj-page:has(.enpj-theme-toggle[open]) .enpj-light{display:inline}
+.enpj-page .enpj-hero{position:relative;overflow:hidden;min-height:310px;padding:clamp(28px,6vw,65px);border:1px solid var(--edge);background:repeating-linear-gradient(0deg,transparent 0 5px,color-mix(in srgb,var(--ink) 4%,transparent) 6px),var(--panel)}
+.enpj-page .enpj-hero:before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(135deg,var(--red) 0 13px,var(--bg) 13px 26px);background-size:50px 50px;animation:enpj-stripes 2s linear infinite}
+.enpj-page .enpj-hero:after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--red);box-shadow:0 0 18px var(--red);opacity:.55;animation:enpj-scan 8s ease-in-out infinite;pointer-events:none}
+.enpj-page .enpj-stamp{position:absolute;right:-35px;top:-42px;width:210px;aspect-ratio:1;border:2px dashed var(--red);border-radius:50%;opacity:.25;animation:enpj-spin 25s linear infinite}
+.enpj-page .enpj-stamp:before,.enpj-page .enpj-stamp:after{content:"";position:absolute;border:2px solid var(--red);border-radius:50%;inset:20%}
+.enpj-page .enpj-stamp:after{inset:42%;background:var(--red)}
+.enpj-page .enpj-kicker{position:relative;z-index:1;color:var(--red);font:700 11px/1.5 'Courier New',monospace;letter-spacing:2px;margin:0 0 24px}
+.enpj-page h1{position:relative;z-index:1;font:900 clamp(58px,11vw,132px)/.9 Impact,'Arial Black',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.045em;margin:0;max-width:790px;overflow-wrap:break-word;animation:enpj-rise .8s both}
+.enpj-page h1 span{display:block;color:var(--red);font-size:clamp(29px,5.3vw,62px);line-height:1.08;letter-spacing:-.025em;margin-top:19px}
+.enpj-page h1 b{font-weight:inherit;display:inline-block;animation:enpj-wobble 5s ease-in-out infinite}
+.enpj-page .enpj-slash{position:relative;z-index:1;width:40%;max-width:260px;height:6px;background:var(--red);margin-top:26px;transform-origin:left;animation:enpj-stretch 4s ease-in-out infinite}
+.enpj-page .enpj-ticker{margin:15px 0 53px;background:#af3735;color:#fff8ed;padding:10px 0;transform:rotate(-.55deg) scale(1.01);overflow:hidden;font:900 15px/1.4 Impact,'Arial Black',sans-serif;letter-spacing:2px}
+.enpj-page .enpj-ticker-track{width:max-content;display:flex;animation:enpj-move 23s linear infinite}
+.enpj-page .enpj-ticker span{white-space:nowrap;padding-right:30px}
+.enpj-page .enpj-story{max-width:780px;margin:auto}
+.enpj-page .enpj-act{position:relative;margin-bottom:65px;animation:enpj-rise .8s both}
+.enpj-page .enpj-act:nth-child(2){animation-delay:.15s}
+.enpj-page .enpj-act:nth-child(3){animation-delay:.25s}
+.enpj-page .enpj-act:nth-child(4){animation-delay:.35s}
+.enpj-page .enpj-head{display:flex;align-items:center;gap:15px;border-bottom:1px solid var(--edge);padding-bottom:14px;margin-bottom:29px}
+.enpj-page .enpj-index{font:900 clamp(37px,6vw,65px)/1 Impact,Arial,sans-serif;color:var(--red);letter-spacing:-2px}
+.enpj-page h2{font:900 clamp(17px,3vw,25px)/1.15 'Arial Black',Arial,sans-serif;letter-spacing:-.6px;text-transform:uppercase;margin:0}
+.enpj-page .enpj-head:after{content:"";width:8px;height:8px;flex:none;background:var(--red);margin-left:auto;animation:enpj-twist 5s ease-in-out infinite}
+.enpj-page .enpj-act p{font-size:clamp(17px,2.5vw,19px);line-height:1.82;margin:0 0 1.3em;overflow-wrap:break-word}
+.enpj-page .enpj-act p:last-child{margin-bottom:0}
+.enpj-page .enpj-act-one{border-left:2px solid var(--edge);padding-left:clamp(16px,4vw,28px)}
+.enpj-page .enpj-act-one .enpj-index{color:var(--muted)}
+.enpj-page .enpj-act-two{background:var(--panel);border:1px solid var(--edge);border-top:5px solid var(--red);padding:25px clamp(18px,4vw,35px) 35px}
+.enpj-page .enpj-act-two:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:40%;background:var(--red);animation:enpj-stretch 6s infinite}
+.enpj-page .enpj-act-three{border-top:1px solid var(--edge);padding-top:24px}
+.enpj-page .enpj-assert{padding:clamp(18px,4vw,30px);border:2px solid var(--red);background:color-mix(in srgb,var(--red) 7%,var(--bg));margin:22px 0 29px;position:relative;overflow:hidden}
+.enpj-page .enpj-assert:after{content:"";position:absolute;width:100px;height:100px;border:12px solid var(--red);border-radius:50%;opacity:.10;right:-40px;top:-40px;animation:enpj-breathe 7s infinite}
+.enpj-page .enpj-assert p{font:900 clamp(21px,3.5vw,29px)/1.47 Arial,sans-serif;margin:0}
+.enpj-page .enpj-assert strong{color:var(--red)}
+.enpj-page .enpj-alert{border-block:1px dashed var(--red);padding:14px 10px;margin:24px 0;display:flex;align-items:center;gap:14px}
+.enpj-page .enpj-alert:before{content:"!";font:900 40px/1 Impact,sans-serif;color:var(--red);animation:enpj-wobble 4s infinite}
+.enpj-page .enpj-alert p{font-weight:700;margin:0}
+.enpj-page .enpj-act-four{padding:clamp(20px,4vw,38px);border:2px solid var(--red);background:repeating-linear-gradient(-45deg,transparent 0 26px,color-mix(in srgb,var(--red) 3%,transparent) 27px 28px),var(--panel)}
+.enpj-page .enpj-act-four .enpj-head{border-color:var(--red)}
+.enpj-page .enpj-outcry{font:900 clamp(29px,6vw,53px)/1.06 Impact,'Arial Black',Arial,sans-serif!important;color:var(--red);text-transform:uppercase;letter-spacing:-.5px;margin:28px 0!important}
+.enpj-page .enpj-outcry:after{content:"";display:block;width:70%;height:5px;background:var(--red);margin-top:13px;transform-origin:left;animation:enpj-stretch 4s infinite}
+.enpj-page .enpj-final{background:#95332f;color:#fff8ed;margin:26px -9px -9px;padding:clamp(22px,5vw,34px);position:relative;overflow:hidden}
+.enpj-page .enpj-final:before{content:"";position:absolute;inset:0;opacity:.12;background:repeating-linear-gradient(110deg,transparent 0 18px,#fff 19px,transparent 20px);background-size:180px 100%;animation:enpj-stripes 7s linear infinite}
+.enpj-page .enpj-final p{position:relative;font:900 clamp(26px,5.5vw,45px)/1.14 Impact,'Arial Black',Arial,sans-serif!important;text-transform:uppercase;margin:0;color:#fff8ed}
+.enpj-page .enpj-end{max-width:780px;margin:0 auto 68px;text-align:center;border-top:3px solid var(--red);color:var(--red);font:900 64px/1 Impact,sans-serif}
+.enpj-page .enpj-end span{display:inline-block;animation:enpj-wobble 6s infinite}
+.enpj-page .enpj-art{max-width:780px;margin:auto;padding-top:20px;border-top:1px solid var(--edge);font:13px/1.7 Arial,sans-serif;color:var(--muted)}
+.enpj-page .enpj-art-title{color:var(--ink);font:700 12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}
+.enpj-page .enpj-art p{margin:0 0 12px}
+.enpj-page .enpj-swatches{display:flex;gap:5px;margin:13px 0}
+.enpj-page .enpj-swatches i{height:7px;flex:1;background:#151315}
+.enpj-page .enpj-swatches i:nth-child(2){background:#f4ede3}
+.enpj-page .enpj-swatches i:nth-child(3){background:#ff7770}
+.enpj-page .enpj-swatches i:nth-child(4){background:#edc182}
+.enpj-page .enpj-art details{border-top:1px dashed var(--edge)}
+.enpj-page .enpj-art summary{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;list-style:none;color:var(--red);font:700 12px/1.5 'Courier New',monospace}
+.enpj-page .enpj-art summary:before{content:"+";font:900 25px Arial,sans-serif}
+.enpj-page .enpj-art details[open] summary:before{content:"−"}
+.enpj-page .enpj-art-detail{padding:10px 0}
+.enpj-page .enpj-invite{position:relative;max-width:780px;margin:-22px auto 60px;border:2px solid var(--red);background:var(--panel);overflow:hidden}
+.enpj-page .enpj-invite:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:repeating-linear-gradient(120deg,var(--red) 0 14px,var(--bg) 14px 28px);background-size:60px 60px;animation:enpj-stripes 5s linear infinite}
+.enpj-page .enpj-invite a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:15px;padding:clamp(22px,4vw,37px);color:var(--ink);text-decoration:none}
+.enpj-page .enpj-invite a:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--red);transform:scaleX(.12);transform-origin:left;transition:transform .3s ease}
+.enpj-page .enpj-invite a:hover:after,.enpj-page .enpj-invite a:focus-visible:after{transform:scaleX(1)}
+.enpj-page .enpj-invite-kicker{display:block;margin-bottom:11px;color:var(--red);font:700 11px/1.4 'Courier New',monospace;letter-spacing:2px}
+.enpj-page .enpj-invite-text{display:block;max-width:550px;font:900 clamp(23px,4vw,37px)/1.22 'Arial Black',Arial,sans-serif;letter-spacing:-.04em}
+.enpj-page .enpj-invite-arrow{display:grid;place-items:center;width:clamp(45px,8vw,69px);height:clamp(45px,8vw,69px);border:2px solid var(--red);color:var(--red);font:900 clamp(27px,5vw,43px)/1 Arial,sans-serif;animation:enpj-point 3s ease-in-out infinite}
+@keyframes enpj-point{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes enpj-blink{50%{opacity:.2;transform:scale(.6)}}
+@keyframes enpj-stripes{to{background-position:0 110px}}
+@keyframes enpj-scan{0%,100%{top:0;opacity:0}12%,82%{opacity:.5}95%{top:100%;opacity:0}}
+@keyframes enpj-spin{to{transform:rotate(360deg)}}
+@keyframes enpj-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes enpj-wobble{0%,89%,100%{transform:rotate(0)}93%{transform:rotate(-6deg)}96%{transform:rotate(6deg)}}
+@keyframes enpj-stretch{0%,100%{transform:scaleX(.55)}50%{transform:scaleX(1)}}
+@keyframes enpj-move{to{transform:translateX(-50%)}}
+@keyframes enpj-twist{50%{transform:rotate(135deg) scale(.7)}}
+@keyframes enpj-breathe{50%{transform:scale(1.3)}}
+@media(max-width:550px){.enpj-page{padding:14px 14px 35px}.enpj-page .enpj-hero{min-height:270px;padding:29px 20px 35px 25px}.enpj-page .enpj-stamp{width:120px;right:-38px;top:10px}.enpj-page .enpj-kicker{font-size:9px}.enpj-page h1{font-size:clamp(54px,13vw,78px)}.enpj-page h1 span{font-size:clamp(25px,6vw,36px)}.enpj-page .enpj-ticker{margin-bottom:42px}.enpj-page .enpj-act{margin-bottom:45px}.enpj-page .enpj-act-two,.enpj-page .enpj-act-four{padding:20px 17px 32px}}
+@media(prefers-reduced-motion:reduce){.enpj-page *,.enpj-page *:before,.enpj-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style><main class="enpj-page"><div class="enpj-wrap">
+<div class="enpj-top"><span class="enpj-beacon">SINAL DE INTERFERÊNCIA</span><details class="enpj-theme-toggle"><summary><span class="enpj-knob"></span><span class="enpj-dark">ESCURO</span><span class="enpj-light">CLARO</span></summary></details></div>
+<header class="enpj-hero"><div class="enpj-stamp"></div><p class="enpj-kicker">O CONSUMO INVADIU TUDO</p><h1>Anúncio. <span>Tá uma <b>💩</b> mesmo, viu?</span></h1><div class="enpj-slash"></div></header>
+<div class="enpj-ticker"><div class="enpj-ticker-track"><span>VEJA ✳ DESEJE ✳ COMPRE ✳ REPITA ✳ VEJA ✳ DESEJE ✳ COMPRE ✳ REPITA ✳</span><span>VEJA ✳ DESEJE ✳ COMPRE ✳ REPITA ✳ VEJA ✳ DESEJE ✳ COMPRE ✳ REPITA ✳</span></div></div>
+<article class="enpj-story">
+<section class="enpj-act enpj-act-one"><div class="enpj-head"><span class="enpj-index">01</span><h2 id="enpj-a1">Eu não ligava</h2></div>
+<p>Eu nunca me preocupei com anúncios. Acho que até uns 30 anos de idade eu não ligava para isso. Até achava bom, porque assim não precisava gastar dinheiro.</p>
+<p>Tanto que, quando jogava aqueles joguinhos em que você tinha que assistir a anúncios para ganhar moedas especiais, sei lá, diamantes no jogo, eu assistia aos vídeos e não tava nem aí!</p>
+<p>Usava as coisas com anúncios e até preferia! Suportava até propaganda de dois minutos no Crunchyroll, sei lá, um minuto. Não tava nem aí!</p>
+</section>
+<section class="enpj-act enpj-act-two"><div class="enpj-head"><span class="enpj-index">02</span><h2 id="enpj-a2">A influência invisível</h2></div>
+<p>Só que depois comecei a perceber o quanto aquilo tava me influenciando, principalmente quando passei a observar outras pessoas.</p>
+<p>Minha namorada na época, por exemplo, dizia: "Ah, tô com vontade de comer um bolo agora!"</p>
+<p>Aí eu ia ver o que ela tava assistindo. Era bolo, não sei o quê... A propaganda despertava uma vontade que, até então, ela nem tinha!</p>
+<p>Teve uma vez que vi uma propaganda na TV de um Danoninho que você colocava no congelador. Eu nem gostava mais daquilo, mas, de tanta propaganda, acabei comprando pela nostalgia!</p>
+</section>
+<section class="enpj-act enpj-act-three"><div class="enpj-head"><span class="enpj-index">03</span><h2 id="enpj-a3">Eu quero escolher!</h2></div>
+<p>E agora, com minha filha, pô, eu pago YouTube Premium, pago Disney+ para não ter anúncios, velho! E não é só por ela, é por mim também!</p>
+<div class="enpj-assert"><p>Inclusive, me incomodam aqueles anúncios que são recomendações de conteúdo. <strong>Eu quero escolher o que vou assistir!</strong> Não quero um algoritmo disfarçado de anúncio decidindo por mim.</p></div>
+<p>Até no Disney+ apareciam propagandas de séries adolescentes, com casais se beijando, enquanto minha filha assistia aos desenhos.</p>
+<div class="enpj-alert"><p>Porque eu sei que influencia!</p></div>
+<p>Minha filha já tá com quatro anos e não fica pedindo coisas para comprar toda hora, entendeu?</p>
+<p>E até aqueles YouTubers que, na verdade, são grandes vendedores de produtos infantis, né? Eu também não coloco para ela assistir. Eu boto é desenho de verdade!</p>
+</section>
+<section class="enpj-act enpj-act-four"><div class="enpj-head"><span class="enpj-index">04</span><h2 id="enpj-a4">O consumismo</h2></div>
+<p>Aí eu tava pensando: caramba, anúncio tá uma merda mesmo, viu?</p>
+<p class="enpj-outcry">Tá infectando é todo mundo!</p>
+<p>É o consumismo! É essa necessidade de consumir cada vez mais, de querer sempre alguma coisa nova.</p>
+<div class="enpj-final"><p>É o dinheiro que nunca é suficiente!</p></div>
+</section>
+</article>
+<div class="enpj-end"><span>×</span></div>
+<aside class="enpj-invite"><a target="_blank" rel="noopener noreferrer" href="https://enois.ia.br/blog/renanfranca"><span><span class="enpj-invite-kicker">DEPOIS DO RUÍDO • OUTRAS HISTÓRIAS</span><span class="enpj-invite-text">Se tiver a fim, leia os outros posts do meu blog.</span></span><span class="enpj-invite-arrow">↗</span></a></aside>
+<footer class="enpj-art"><p class="enpj-art-title">A arte por trás desta página</p><p><strong>Vs. (1993)</strong> com ecos de <strong>Riot Act (2002)</strong>. Um cartaz de resistência à publicidade invasiva. O texto começa silencioso e termina em confronto visual.</p><div class="enpj-swatches"><i></i><i></i><i></i><i></i></div><details><summary>Ver ficha completa de direção de arte</summary><div class="enpj-art-detail"><p><strong>Influências:</strong> energia documental de Vs., tensão teatral de Riot Act e linguagem de cartazes de protesto.</p><p><strong>Cores:</strong> carvão #151315 (fundo), osso #F4EDE3 (leitura), vermelho #FF7770 (alerta), âmbar #EDC182 (contraponto). Tema claro com contraste adaptado.</p><p><strong>Fontes:</strong> Impact e Arial Black nos gritos visuais, Georgia nos relatos, Courier New nos avisos. Composição em quatro atos, faixas em movimento, alvo giratório, varredura e textura de interferência.</p><p><strong>Nota:</strong> interpretação independente e não oficial. Referência estética, sem reproduzir obras ou símbolos do Pearl Jam.</p></div></details></footer>
+</div></main></body></html>

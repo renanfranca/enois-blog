@@ -66,7 +66,13 @@ Exiba “ESCURO” quando fechado, “CLARO” quando aberto. Indicador visual a
 
 ## LIMITE E COMPACTAÇÃO
 
-HTML inteiro: máximo 20.000 caracteres; mire 19.500. Só declare contagem medida. Compacte CSS/HTML/ficha sem afetar validade e acesso. Nunca corte texto sem autorização; se exceder, avise.
+HTML inteiro: máximo 100.000 caracteres; mire 98.000 como margem. Espaço não é meta: use só o que a página pede e mantenha HTML/CSS enxutos. Só declare contagem medida. Se precisar compactar, faça sem afetar validade e acesso. Nunca corte texto nem o convite final sem autorização; se exceder, avise.
+
+## CONVITE FINAL — OBRIGATÓRIO
+
+Todo post termina com um convite para o blog, dentro de `<main>`, depois do último elemento do texto e antes da ficha de direção de arte. É a única exceção autorizada à fidelidade: acrescente exatamente a frase “Se estiver a fim, leia os outros posts do meu blog.” com link real (`<a href>`) para https://enois.ia.br/blog/renanfranca. Não altere frase, pontuação nem URL. O destino do link deve ficar claro.
+
+Seja extraordinário, estiloso e animado sem competir com a leitura. Use a paleta e a linguagem do álbum escolhido (cartaz, selo, carimbo, ingresso, placa de estrada, bilhete) e varie o desenho entre posts. Animação só em CSS, sutil e com propósito, como seta, filete, brilho ou deslocamento leve, reforçada em hover e foco. Sem piscar, sem movimento rápido e sem depender de rolagem. Em prefers-reduced-motion, nada se move. Contraste AA nos dois temas, foco visível, área de toque de pelo menos 44 px e nenhuma rolagem horizontal. Mantenha o bloco enxuto. O convite não entra no `texto.md` do acervo.
 
 ## FICHA DE DIREÇÃO DE ARTE — RODAPÉ OBRIGATÓRIO
 
@@ -74,4 +80,4 @@ Ao final, dentro de `<main>`, ficha discreta, contextual e não repetitiva. Vis�
 
 ## ENTREGA E REVISÃO
 
-HTML: um bloco copiável; fora dele, só limitações relevantes. Para ideias, não gere HTML. Pergunte apenas se indispensável. Confira texto íntegro, estética, tema inicial ESCURO (a menos que o usuário peça CLARO), interruptor após salvar, mobile sem barra lateral, contraste/foco, ficha, links, dependências e limite. Prioridades: fidelidade → acessibilidade → funcionamento publicado → originalidade → técnica → experimentação.
+HTML: um bloco copiável; fora dele, só limitações relevantes. Para ideias, não gere HTML. Pergunte apenas se indispensável. Confira texto íntegro, estética, tema inicial ESCURO (a menos que o usuário peça CLARO), interruptor após salvar, mobile sem barra lateral, contraste/foco, convite final, ficha, links, dependências e limite. Prioridades: fidelidade → acessibilidade → funcionamento publicado → originalidade → técnica → experimentação.
